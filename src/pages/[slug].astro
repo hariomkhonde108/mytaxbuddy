@@ -8,6 +8,11 @@ import { pages } from '../lib/pages';
 export function getStaticPaths() { return pages.map(page => ({ params: { slug: page.slug }, props: { page } })); }
 const { page } = Astro.props;
 const reference = references[page.id];
+const isTax = page.id === 'tax';
+const title = isTax ? 'Income Tax Calculator India (2026–27)' : page.title;
+const description = isTax
+  ? 'Calculate income tax on your salary in India for tax year 2026–27 or FY 2025–26. Compare old and new tax regimes side by side with eligible deductions.'
+  : page.desc;
 const glossary = [
   ['Basic','Fixed base pay used for parts of payroll and benefits.'],['HRA','House rent allowance, a salary component that can qualify for an old-regime exemption.'],
   ['LTA','Leave travel allowance for eligible domestic travel, subject to exemption rules.'],['PF','Provident Fund, retirement savings funded through employer and employee contributions.'],
@@ -21,7 +26,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: page.q, acceptedAnswer: { '@type': 'Answer', text: page.a } }] }
 ] };
 ---
-<Layout title={page.title} desc={page.desc} schema={schema} og={page.id}>
+<Layout title={title} desc={description} schema={schema} og={page.id}>
   <header class="page-title"><a href="/#tools">All tools</a><h1>{page.title}</h1><p class="lede">{page.desc} {page.id === 'tax' ? 'An eligible resident with only ordinary salaried income up to ₹12.75 lakh can owe no new-regime tax for tax year 2026–27 after standard deduction and rebate.' : page.example}</p></header>
   <Tool id={page.id} />
   <p class="note">Use this estimate for information. Confirm tax figures on the official portal or check financial decisions with a qualified professional.</p>
@@ -33,6 +38,9 @@ const schema = { '@context': 'https://schema.org', '@graph': [
     {page.id === 'sip' && <p><strong>This is an illustration, not a promise.</strong> Returns fluctuate and can be negative.</p>}
     <section><h2>How it works</h2><p>{page.formula}</p><p>{page.example}</p>{"source" in page && page.source && <p><a href={page.source}>Source and applicable rules</a></p>}</section>
     <section><h2>Reference figures</h2><p>{reference.scope ?? page.a}</p><div class="table-scroll" role="region" tabindex="0" aria-label="Reference figures"><table><caption>{reference.caption}</caption><thead><tr>{reference.head.map(title => <th scope="col">{title}</th>)}</tr></thead><tbody>{reference.rows.map(([first,...other]) => <tr><th scope="row">{first}</th>{other.map(value => <td>{value}</td>)}</tr>)}</tbody></table></div><p>Last updated <time datetime={updated}>1 December 2026</time> · <a href={reference.source}>Official reference for these figures</a></p></section><section><h2>Common question</h2><details><summary>{page.q}</summary><p>{page.a}</p></details></section>
-    <section><h2>Keep learning</h2><p><a href="/learn/">Explore worked examples</a> · <a href="/#tools">Browse all tools</a></p></section>
+    {isTax ? <section><h2>Worked income tax examples</h2><ul>
+      <li><a href="/learn/old-vs-new-tax-regime/">Compare old and new regime tax on a ₹15 lakh salary</a></li>
+      <li><a href="/learn/tax-on-10-lakh-salary/">See how tax is calculated on a ₹10 lakh salary</a></li>
+    </ul></section> : <section><h2>Keep learning</h2><p><a href="/learn/">Explore worked examples</a> · <a href="/#tools">Browse all tools</a></p></section>}
   </div>
 </Layout>
