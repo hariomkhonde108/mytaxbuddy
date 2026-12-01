@@ -60,3 +60,5 @@ thead{background:var(--panel);position:sticky;top:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 @media(max-width:690px){.summary{grid-row:1;top:0;bottom:auto}.parameters{grid-row:2}}
+
+.header-inner nav a,.footer nav a,.page-title>a,.reading li>a {display:inline-flex;align-items:center;min-height:1.75rem}

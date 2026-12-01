@@ -1,6 +1,6 @@
 Add-Type -AssemblyName System.Drawing
 New-Item -ItemType Directory -Force public/og | Out-Null
-$titles = @{ index='Know where your money goes.'; tax='Compare income tax regimes'; salary='From CTC to in-hand salary'; ctc='What is CTC?'; emi='Calculate your loan EMI'; sip='Project your SIP'; itr='Which ITR form should I file?'; hra='Estimate your HRA exemption' }
+$titles = @{ index='Know where your money goes.'; tax='Compare income tax regimes'; salary='From CTC to in-hand salary'; ctc='What is CTC?'; emi='Calculate your loan EMI'; sip='Project your SIP'; itr='Which ITR form should I file?'; hra='Estimate your HRA exemption'; ppf='Project your PPF balance'; deposit='Compare FD and RD maturity'; housing='Estimate home loan eligibility'; gst='Add or remove GST'; equity='Estimate equity capital gains tax'; gratuity='Estimate your gratuity'; nps='Project your NPS corpus'; prepay='Plan a loan prepayment' }
 foreach ($key in $titles.Keys) {
   $bitmap = [Drawing.Bitmap]::new(1200,630)
   $canvas = [Drawing.Graphics]::FromImage($bitmap)

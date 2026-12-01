@@ -1,3 +1,4 @@
+import extra from '../data/extra.json';
 import { years } from './calc';
 type Field = { name: string; label: string; value: number | string; max?: number; min?: number; step?: number; slider?: boolean; options?: [string, string][] };
 const money = (name: string, label: string, value = 0, slider = false): Field => ({ name, label, value, max: 10000000000, slider });
@@ -14,5 +15,13 @@ export const fields: Record<string,Field[]> = {
   emi:[money('principal','Loan amount (₹)',2500000,true),number('rate','Annual rate (%)',8.5,100,0,.01),number('months','Tenure in months',240,600,1),money('extra','One-time principal prepayment (₹)'),number('extraMonth','Prepayment month',24,600,1)],
   sip:[money('monthly','Monthly investment (₹)',5000,true),money('lump','One-time investment today (₹)'),number('rate','Expected annual return (%)',12,60,-99,.1),number('months','Investment term in months',120,600,1),number('step','Annual increase in monthly payment (%)',0,50,0,.1),number('inflation','Annual inflation (%)',6,30,0,.1)],
   hra:[year,money('basic','Eligible salary during rented period (₹)',600000,true),money('hra','HRA received during rented period (₹)',240000),money('rent','Rent paid during rented period (₹)',216000),rent[1]],
+  ppf:[{...money('deposit','Annual April deposit (₹)',100000),min:extra.ppf.minimum,max:extra.ppf.maximum,step:extra.ppf.depositIncrement},number('rate','Assumed PPF rate (%)',extra.ppf.rate,25,0,.01),yes('later','Deposit after 5 April?')],
+  deposit:[select('kind','Deposit type',[['fd','Fixed deposit (FD)'],['rd','Recurring deposit (RD)']]),money('deposit','One-time FD or monthly RD amount (₹)',100000,true),number('rate','Annual deposit rate (%)',7,30,0,.01),number('months','Tenure in months',24,240,1)],
+  housing:[money('pay','Monthly take-home pay (₹)',100000,true),money('commitments','Existing monthly debt payments (₹)',10000),number('ratio','Lender’s payment-to-income limit (%)',40,100,0,.1),money('price','Property valuation (₹)',6000000),number('ltv','Lender’s loan-to-value limit (%)',80,100,0,.1),number('rate','Annual loan rate (%)',8.5,100,0,.01),number('months','Tenure in months',240,600,1)],
+  gst:[money('amount','Invoice amount (₹)',1000,true),number('rate','Applicable GST rate (%)',18,100,0,.01),yes('inclusive','Amount already includes GST?'),yes('inter','Inter-state supply?')],
+  equity:[year,money('short','Net eligible short-term gains this year (₹)'),money('long','Net eligible long-term gains this year (₹)',200000,true)],
+  gratuity:[money('wage','Last drawn eligible monthly wages (₹)',52000,true),number('months','Completed months of continuous service',96,720)],
+  nps:[money('monthly','Monthly NPS contribution (₹)',5000,true),money('current','Current NPS balance (₹)'),number('rate','Expected annual return (%)',8,60,-99,.1),number('months','Months until retirement',240,720,1),number('annuity','Illustrative annuity allocation (%)',40,100),number('payout','Illustrative annual annuity payout rate (%)',6,30,0,.01)],
+  prepay:[money('principal','Outstanding loan principal today (₹)',2500000,true),number('rate','Annual interest rate (%)',8.5,100,0,.01),number('months','Remaining months',240,600,1),money('extra','Extra principal payment (₹)',100000),number('extraMonth','Start at payment number',12,600,1),yes('recurring','Repeat this amount every month?')],
   itr:[select('business','Business or professional income?',[['unknown','Select an answer'],['no','No'],['yes','Yes']]),select('resident','Ordinarily resident in India?',[['unknown','Select an answer'],['yes','Yes'],['no','No']]),select('simple','Within the ITR-1 income limits below, with no exclusions?',[['unknown','Select an answer'],['yes','Yes'],['no','No']])]
 };

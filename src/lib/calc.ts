@@ -81,7 +81,7 @@ export function salary(input: {
   return { annual, monthly: annual / 12, fixed, gross, variable, basic, hra, special, employerPf, employeePf, gratuity, withholding, nps };
 }
 
-export function emi(principal: number, annualRate: number, months: number, extra = 0, extraMonth = 1) {
+export function emi(principal: number, annualRate: number, months: number, extra = 0, extraMonth = 1, recurring = false) {
   if (!principal || !months) return { payment: 0, interest: 0, saved: 0, rows: [] };
   const rate = annualRate / 1200;
   const payment = rate ? principal * rate / -Math.expm1(-months * Math.log1p(rate)) : principal / months;
@@ -90,7 +90,7 @@ export function emi(principal: number, annualRate: number, months: number, extra
   for (let month = 1; month <= months && balance > 1e-7; month++) {
     const interest = balance * rate;
     const paid = Math.min(balance, Math.max(0, payment - interest));
-    const prepayment = month === extraMonth ? Math.min(balance - paid, extra) : 0;
+    const prepayment = (month === extraMonth || recurring && month > extraMonth) ? Math.min(balance - paid, extra) : 0;
     balance -= paid + prepayment;
     rows.push({ month, interest, principal: paid + prepayment, prepayment, balance: Math.max(0, balance) });
   }

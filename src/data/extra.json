@@ -1,0 +1,59 @@
+{
+  "ppf": {
+    "source": "https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/PublicProvidentFundScheme2019English.pdf",
+    "rateSource": "https://www.indiapost.gov.in/banking-services/savings?card_title=Public+Provident+Fund",
+    "asOf": "2026-12-01",
+    "lastVerified": "2026-12-01",
+    "rate": 7.1,
+    "minimum": 500,
+    "maximum": 150000,
+    "depositIncrement": 50,
+    "years": 15
+  },
+  "gratuity": {
+    "source": "https://www.labour.gov.in/static/uploads/2026/11/da640b1558a315e81e22ce5ac12f463f.pdf#page=17",
+    "asOf": "2025-11-21",
+    "lastVerified": "2026-12-01",
+    "cap": 2000000,
+    "ordinaryMinimumMonths": 60,
+    "roundUpAfterMonths": 6
+  },
+  "equity": {
+    "2025-26": {
+      "source": "https://www.incometaxindia.gov.in/en/sale-of-shares",
+      "asOf": "2025-04-01",
+      "lastVerified": "2026-12-01",
+      "shortRate": 0.2,
+      "longRate": 0.125,
+      "longThreshold": 125000
+    },
+    "2026-27": {
+      "source": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=258",
+      "asOf": "2026-04-01",
+      "lastVerified": "2026-12-01",
+      "shortRate": 0.2,
+      "longRate": 0.125,
+      "longThreshold": 125000
+    }
+  },
+  "gst": {
+    "source": "https://cbic-gst.gov.in/hindi/sectoral-faq.html",
+    "asOf": "2017-07-01",
+    "lastVerified": "2026-12-01"
+  },
+  "deposits": {
+    "source": "https://sbi.bank.in/en/web/student-platform/maturity-value-calculator",
+    "asOf": "2026-12-01",
+    "lastVerified": "2026-12-01"
+  },
+  "housing": {
+    "source": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12939",
+    "asOf": "2026-12-01",
+    "lastVerified": "2026-12-01"
+  },
+  "nps": {
+    "source": "https://www.pfrda.org.in/documents/33652/184762/PFRDA%2BExits%2Band%2BWithdrawals%2Bunder%2Bthe%2BNPS%2BRegulations%2C%2B2015%2B_Last%2Bamended%2Bon%2B20%2BJuly%2B2026_%2B%281%29.pdf/13d120b9-f1d6-c2af-5bed-f0464de5fa2e",
+    "asOf": "2026-07-20",
+    "lastVerified": "2026-12-01"
+  }
+}

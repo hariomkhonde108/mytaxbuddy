@@ -1,5 +1,6 @@
 import { emi, hraExemption, inr, salary, sip, tax, years, type Year } from './calc';
 import payroll from '../data/payroll.json';
+import { deposits, equity, gratuity, gst, housing, ppf } from './extra';
 
 const root = document.querySelector<HTMLElement>('[data-tool]')!;
 const form = root.querySelector<HTMLFormElement>('form')!;
@@ -81,14 +82,44 @@ function render() {
     const h = hraExemption(year, n('basic'), n('hra'), n('rent'), val('city'));
     show('Estimated old-regime exemption', h.exemption,
       table([line('HRA received', n('hra')), line('City-based salary cap', h.locationCap), line('Rent above 10% of eligible salary', h.rentAboveFloor), line('Taxable HRA', n('hra') - h.exemption)]), period);
-  } else if (root.dataset.tool === 'emi') {
-    const e = emi(n('principal'), n('rate'), Math.floor(n('months')), n('extra'), Math.floor(n('extraMonth')));
+  } else if (root.dataset.tool === 'emi' || root.dataset.tool === 'prepay') {
+    const e = emi(n('principal'), n('rate'), Math.floor(n('months')), n('extra'), Math.floor(n('extraMonth')), yes('recurring'));
     const schedule = '<details><summary>Amortisation schedule · ' + e.rows.length + ' payments</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Amortisation schedule"><table><thead><tr><th scope="col">Month</th><th scope="col">Principal</th><th scope="col">Interest</th><th scope="col">Prepaid</th><th scope="col">Balance</th></tr></thead><tbody>' +
       e.rows.map(r => '<tr><th scope="row">' + r.month + '</th><td>' + fmt(r.principal) + '</td><td>' + fmt(r.interest) + '</td><td>' + fmt(r.prepayment) + '</td><td>' + fmt(r.balance) + '</td></tr>').join('') + '</tbody></table></div></details>';
-    show('Monthly instalment', e.payment, bars([['Principal', n('principal')], ['Interest', e.interest]]) + table([line('Interest saved by prepayment', e.saved), ['Months saved', String(Math.floor(n('months')) - e.rows.length)]]) + schedule);
+    show(root.dataset.tool === 'prepay' ? 'Interest saved' : 'Monthly instalment', root.dataset.tool === 'prepay' ? e.saved : e.payment, bars([['Principal', n('principal')], ['Interest', e.interest]]) + table([line('Scheduled EMI', e.payment), line('Interest without prepayment', e.interest + e.saved), line('Interest saved by prepayment', e.saved), ['Months saved', String(e.payment ? Math.floor(n('months')) - e.rows.length : 0)]]) + schedule);
   } else if (root.dataset.tool === 'sip') {
     const s = sip(n('monthly'), n('lump'), n('rate'), Math.floor(n('months')), n('step'), n('inflation'));
     show('Illustrated future value', s.future, bars([['Invested', s.invested], ['Growth or loss', s.gain]]) + table([line('Value in today’s rupees', s.real)]) + '<p>This is an illustration. Returns fluctuate.</p>');
+  } else if (root.dataset.tool === 'ppf') {
+    const p = ppf(n('deposit'), n('rate'), yes('later'));
+    show('Illustrated PPF balance', p.balance,
+      bars([['Deposits', p.deposited], ['Interest', p.balance - p.deposited]]) + table([line('Annual deposit used', p.contribution)]));
+  } else if (root.dataset.tool === 'deposit') {
+    const d = deposits(n('deposit'), n('rate'), Math.floor(n('months')), val('kind') === 'rd');
+    show('Estimated maturity value', d.balance, bars([['Deposited', d.deposited], ['Interest before tax', d.balance - d.deposited]]));
+  } else if (root.dataset.tool === 'housing') {
+    const h = housing(n('pay'), n('commitments'), n('ratio'), n('price'), n('ltv'), n('rate'), Math.floor(n('months')));
+    show('Illustrated loan amount', h.loan, table([line('Available monthly EMI', h.payment), line('Income-based limit', h.incomeLimit),
+      line('Property-based limit', h.securityLimit), line('Property price less illustrated loan', n('price') - h.loan)]));
+  } else if (root.dataset.tool === 'gst') {
+    const g = gst(n('amount'), n('rate'), yes('inclusive'));
+    const exact = new Intl.NumberFormat('en-IN', { style:'currency', currency:'INR' });
+    const amount = (label: string, value: number): Line => [label, exact.format(value)];
+    const parts = yes('inter') ? [amount('IGST', g.tax)] : [amount('CGST', g.tax / 2), amount('SGST or UTGST', g.tax / 2)];
+    show('GST amount', exact.format(g.tax), table([amount('Price before GST', g.base), ...parts, amount('Price with GST', g.total)]));
+  } else if (root.dataset.tool === 'equity') {
+    const e = equity(year, n('short'), n('long'));
+    show('Estimated tax with cess', e.total, table([line('Short-term gains tax', e.shortTax), line('Taxable long-term gains', e.longTaxable),
+      line('Long-term gains tax', e.longTax), line('Health and education cess', e.cess)]), period);
+  } else if (root.dataset.tool === 'gratuity') {
+    const g = gratuity(n('wage'), Math.floor(n('months')));
+    show('Estimated statutory gratuity', g.benefit, g.eligible ? table([['Credited years', String(g.credited)], line('Calculated before statutory cap', g.raw)]) :
+      '<p>This service period is below five years under the ordinary eligibility assumption.</p>');
+  } else if (root.dataset.tool === 'nps') {
+    const s = sip(n('monthly'), n('current'), n('rate'), Math.floor(n('months')), 0, 0);
+    const annuity = s.future * n('annuity') / 100;
+    show('Illustrated retirement corpus', s.future, bars([['Available before taxes under this split', s.future - annuity], ['Allocated to annuity', annuity]]) +
+      table([line('Illustrated monthly annuity before tax', annuity * n('payout') / 1200)]));
   } else {
     const business = val('business');
     const resident = val('resident');

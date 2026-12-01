@@ -28,7 +28,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [
     {page.id === 'salary' && <p>PF is Provident Fund. TDS is income tax withheld from pay. The monthly result averages the bonus over 12 months. Check your employer’s PF ceiling for each payslip if it changed during the year.</p>}
     {page.id === 'tax' && <p>HRA is house rent allowance. NPS is the National Pension System. Enter eligible HRA salary and employer NPS salary on a common base only if your payroll uses that base for both. This estimate is for ordinary salary income.</p>}
     {page.id === 'sip' && <p><strong>This is an illustration, not a promise.</strong> Returns fluctuate and can be negative.</p>}
-    <section><h2>How it works</h2><p>{page.formula}</p><p>{page.example}</p></section>
+    <section><h2>How it works</h2><p>{page.formula}</p><p>{page.example}</p>{"source" in page && page.source && <p><a href={page.source}>Source and applicable rules</a></p>}</section>
     <section><h2>Common question</h2><details><summary>{page.q}</summary><p>{page.a}</p></details></section>
     <section><h2>Related tools</h2><ul>{pages.filter(other => other.id !== page.id).map(other => <li><a href={'/' + other.slug + '/'}>{other.title}</a></li>)}</ul></section>
   </div>

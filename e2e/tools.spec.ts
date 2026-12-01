@@ -1,5 +1,6 @@
+import { pages } from '../src/lib/pages';
 import { expect, test } from '@playwright/test';
-const routes = ['income-tax-calculator', 'ctc-to-in-hand-salary-calculator', 'ctc-explainer', 'emi-calculator', 'sip-calculator', 'which-itr-form-should-i-file', 'hra-exemption-calculator'];
+const routes = pages.map(page => page.slug);
 for (const route of routes) {
   test(route + ' renders local results in both themes and at both widths', async ({ page, baseURL }) => {
     const external: string[] = [];
