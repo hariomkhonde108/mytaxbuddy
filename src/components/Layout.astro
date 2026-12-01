@@ -1,6 +1,9 @@
 ---
+import '../styles/tokens.css';
 import '../styles/site.css';
+import BrandMark from './BrandMark.astro';
 import '../styles/redesign.css';
+import '../styles/palette-ui.css';
 import SpeedInsights from '@vercel/speed-insights/astro';
 import Search from './Search.astro';
 import { brandDescription } from '../lib/brand';
@@ -8,7 +11,7 @@ const { title, desc, schema, og = 'index', noIndex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const origin = new URL('/',Astro.site).href;
 const image = new URL('/og/' + og + '.png', Astro.site);
-const performanceMetrics = import.meta.env.PROD && process.env.VERCEL_ENV === 'production';
+const performanceMetrics = import.meta.env.PROD && process.env.VERCEL_ENV === 'production' && process.env.ENABLE_SPEED_INSIGHTS === 'true';
 const entity = {'@context':'https://schema.org','@graph':[
   {'@type':'Organization','@id':origin+'#organization',name:'MyTaxBuddy',url:origin,logo:new URL('/icon-512.png',origin).href,description:brandDescription},
   {'@type':'WebSite','@id':origin+'#website',name:'MyTaxBuddy',url:origin,description:brandDescription,publisher:{'@id':origin+'#organization'}},
@@ -25,7 +28,7 @@ const entity = {'@context':'https://schema.org','@graph':[
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="application-name" content="MyTaxBuddy" />
-  <meta name="theme-color" content="#f7f3e9" />
+  <meta name="theme-color" />
   <title>{title} | MyTaxBuddy</title>
   <meta name="description" content={desc} />
   {noIndex && <meta name="robots" content="noindex" />}
@@ -45,7 +48,7 @@ const entity = {'@context':'https://schema.org','@graph':[
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
-  <a class="brand" href="/"><img src="/mark.svg" width="24" height="24" alt="" />My<span>Tax</span>Buddy</a>
+  <a class="brand" href="/"><BrandMark />My<span>Tax</span>Buddy</a>
   <nav aria-label="Main"><a href="/#tools">Tools</a><a href="/learn/">Learn</a><a href="/resources/">Resources</a><a href="/my-plan/">My Plan</a></nav>
   <Search />
   <button type="button" id="theme" aria-pressed="false">Dark mode</button>
@@ -59,6 +62,11 @@ const entity = {'@context':'https://schema.org','@graph':[
     const dark = (localStorage.getItem('theme') ?? (system.matches ? 'dark' : 'light')) === 'dark';
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     theme.setAttribute('aria-pressed', String(dark));
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content',getComputedStyle(document.documentElement).getPropertyValue('--paper').trim());
+  }
+  if (import.meta.env.DEV) {
+    const palette = new URLSearchParams(location.search).get('theme');
+    if (palette === 'plum' || palette === 'ink-mono') document.documentElement.dataset.palette = palette;
   }
   apply();
   system.addEventListener('change', apply);

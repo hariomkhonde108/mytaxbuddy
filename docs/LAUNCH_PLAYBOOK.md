@@ -7,5 +7,5 @@
 5. Publish short explainer videos with reproducible examples. Invite finance bloggers and student communities to test a relevant tool and give independent feedback. Earn mentions by offering a reliable reference.
 6. Review indexed URLs, clicks and branded queries monthly. Run the AI visibility prompts. Crawler access, structured data and mentions do not guarantee inclusion.
 
-Production now uses Vercel Speed Insights for page-performance measurements. This is the sole telemetry integration. It removes query and fragment data from event URLs and does not read inputs. There is no calculator-step or cross-site tracking.
+Page measurement is off by default. The deployment owner can opt into Vercel Speed Insights with ENABLE_SPEED_INSIGHTS=true for production only. It removes query and fragment data from event URLs and does not read inputs. There is no calculator-step or cross-site tracking.
 

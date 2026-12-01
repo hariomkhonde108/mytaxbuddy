@@ -27,7 +27,7 @@ Google uses the sitemap as a discovery hint. Use the Search Console Pages report
 
 ## Local features and search launch
 
-Guided mode gives a live estimate and detailed mode exposes every input. My Plan stores scenarios locally, supports JSON import and export, and clears local preferences on request. The filing checklist stays in the browser. Tax calendar reminders download as iCalendar files. Result cards omit numbers by default. Production Vercel deployments use Speed Insights for performance measurements. The integration removes URL queries and fragments from performance events and does not read calculator fields. Enable Speed Insights in the Vercel project dashboard and then visit the production site.
+Guided mode gives a live estimate and detailed mode exposes every input. My Plan stores scenarios locally, supports JSON import and export, and clears local preferences on request. The filing checklist stays in the browser. Tax calendar reminders download as iCalendar files. Result cards omit numbers by default. Performance measurement is off by default. Set ENABLE_SPEED_INSIGHTS=true on a production Vercel deployment to opt into Speed Insights. The integration removes URL queries and fragments from performance events and does not read calculator fields. For an opt-in deployment, enable Speed Insights in the Vercel project dashboard and then visit the production site.
 
 To submit with IndexNow, set the same `SITE_URL` and `INDEXNOW_KEY` in Vercel and your terminal. Deploy, run `npm run build`, then run `npm run indexnow`. The command checks the deployed key and submits the public sitemap URLs only. See [launch playbook](docs/LAUNCH_PLAYBOOK.md) and [AI visibility checklist](docs/AI_VISIBILITY_CHECKLIST.md).
 
@@ -48,3 +48,7 @@ Local Lighthouse mobile, 1 December 2026. Single synthetic runs using the produc
 | ITR | 96 | 100 | 100 | 100 | 0.9 s |
 
 SIP fell two points below the mobile Performance target in the final full sweep. The earlier measurement was 96. The scored run stayed below the 2.5-second LCP target. Axe reported zero WCAG 2.0/2.1 A and AA violations across nine representative routes in light and dark. The browser suite also verified static examples with JavaScript disabled and checked all tools at 375px, 768px and 1280px.
+
+## Payslip redesign
+
+The [design plan](docs/DESIGN_PLAN.md) records the concept and wireframes. The [design system](DESIGN.md) describes the cool-paper tokens, preview switches and interaction. The [review matrix](docs/screenshots/payslip) covers five pages at 375px, 768px and 1280px in light and dark. Run `npm run test:contrast` for the six palette/mode combinations.

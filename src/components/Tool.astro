@@ -1,4 +1,6 @@
 ---
+import { defaultSalary, exampleCtc, moneyFlow } from '../lib/money-flow';
+import { chart } from '../lib/chart';
 import { example } from '../lib/examples';
 import CommunityHelp from './CommunityHelp.astro';
 import ToolIcon from './ToolIcon.astro';
@@ -6,11 +8,12 @@ import { nextLinks } from '../lib/next';
 import { fields } from '../lib/fields';
 import { guidedFields, hints } from '../lib/guided';
 import { inr } from '../lib/calc';
-const { id } = Astro.props;
+const { id, hero = false } = Astro.props;
 const steps = guidedFields[id];
 const sample = example(id);
 ---
-<section class="tool focused" data-tool={id} aria-label="Calculator">
+<section class:list={["tool focused", hero && "payslip-hero"]} data-tool={id} data-flow={hero ? "" : undefined} aria-label="Calculator">
+  {hero && <div class="payslip-lead"><slot name="lead" /></div>}
   <form autocomplete="off" class="parameters" inert>
     <div class="modebar"><span class="tool-glyph"><ToolIcon id={id} size={23} /></span><span data-progress>Question 1 of {steps.length}</span><button type="button" data-mode aria-pressed="false">Detailed mode</button></div>
     <progress data-steps max={steps.length} value="1" aria-label="Calculator progress"></progress>
@@ -20,6 +23,7 @@ const sample = example(id);
         const step = steps.indexOf(field.name);
         const currency = field.label.includes('(₹)');
         const refinement = id === "tax" && ["saving","health","nps","government","hra","rent","city","basic","interest"].includes(field.name);
+        const max = Math.min(field.max ?? Infinity, Math.max(Number(field.value) * 4, field.max && field.max <= 200000 ? field.max : 100000));
         return <div class="field" data-refinement={refinement ? "" : undefined} data-question={step} hidden={step !== 0}>
           <label for={field.name}>{field.label.replace(' (₹)','')}</label>
           {hints[field.name] && <small id={field.name + '-hint'}>{hints[field.name]} {field.name === 'hra' && <a href="/learn/what-is-hra/">How HRA works</a>}</small>}
@@ -27,7 +31,7 @@ const sample = example(id);
             {field.options.map(([value,label]) => <option value={value} selected={value === field.value}>{label}</option>)}
           </select> : currency ? <div class="money"><span aria-hidden="true">₹</span><input id={field.name} name={field.name} type="text" inputmode="numeric" aria-describedby={hints[field.name] ? field.name + '-hint' : undefined} data-min={field.min ?? 0} data-max={field.max} value={inr.format(Number(field.value)).replace('₹','')} /></div>
             : <input id={field.name} name={field.name} type="number" inputmode="decimal" min={field.min ?? 0} max={field.max} step={field.step ?? 1} value={field.value} />}
-          {field.slider && <input type="range" data-for={field.name} aria-label={field.label + ' slider'} min="0" max={Math.min(field.max ?? Infinity, Math.max(Number(field.value) * 4, field.max && field.max <= 200000 ? field.max : 100000))} value={field.value} step="any" />}
+          {field.slider && <input type="range" data-for={field.name} aria-label={field.label + ' slider'} min="0" max={max} value={field.value} step="any" />}
         </div>;
       })}
     </div>
@@ -39,11 +43,12 @@ const sample = example(id);
     </details>
   </form>
   <div class="outcome">
-    <div class="summary" id="tool-result" role="status" aria-live="polite"><span>{sample.label}</span><strong>{sample.result}</strong><small>{sample.detail}</small><small>{sample.period}</small></div>
-    <div class="breakdown">{sample.comparisons.length > 0 && <div class="bars">{sample.comparisons.map(([label,value]) => <div><span>{label}</span><b>{inr.format(value)}</b><div class="track" aria-hidden="true"><i style={'width:' + (value / Math.max(1,...sample.comparisons.map(([,n]) => n)) * 100) + '%'}></i></div></div>)}</div>}</div><p class="tool-trust">Figures checked {sample.date} · <a href="/methodology/">How we calculate</a><br />Your numbers stay on your device.</p>
+    <div class="summary" id="tool-result" role="status" aria-live="polite"><span>{hero ? "Estimated monthly take-home" : sample.label}</span><strong>{sample.result}</strong>{hero ? <Fragment set:html={moneyFlow(defaultSalary(exampleCtc))} /> : <><small>{sample.detail}</small><small>{sample.period}</small></>}</div>
+    <div class="breakdown">{sample.comparisons.length > 0 && <Fragment set:html={chart(sample.comparisons.map(([label,amount]) => [label,amount,'outflow']), 'Annual tax by regime', 'comparison')} />}</div><p class="tool-trust">Figures checked {sample.date}. <a href="/methodology/">How we calculate</a><br />Your numbers stay on your device.</p>
   </div>
 </section>
 <a class="mobile-result" href="#tool-result" hidden><span>View estimate ↑</span><strong>{sample.result}</strong></a>
+<slot name="after" />
 <section class="result-next"><h2>What next?</h2>{id === "tax" && <button type="button" data-what-if>Reduce your tax · Try a what-if</button>}<ul>{nextLinks(id).map(([path,label]) => <li><a data-plan={path === "my-plan" ? "" : undefined} href={'/' + path + '/'}>{label}</a></li>)}</ul><div data-install hidden><p>Install MyTaxBuddy for quick offline access.</p><button type="button" data-install-accept>Install</button> <button type="button" data-install-dismiss>Dismiss</button></div></section>
 {["tax","salary","itr","sip","emi"].includes(id) && <CommunityHelp />}
 <noscript><p>These are example figures. Enable JavaScript to change the inputs.</p></noscript>

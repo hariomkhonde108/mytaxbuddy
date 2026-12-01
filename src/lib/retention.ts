@@ -5,8 +5,10 @@ listen('card', () => {
   const canvas = document.createElement('canvas');
   canvas.width = 1200; canvas.height = 630;
   const ctx = canvas.getContext('2d')!;
-  ctx.fillStyle = '#f7f3e9'; ctx.fillRect(0,0,1200,630);
-  ctx.fillStyle = '#163b2c'; ctx.fillRect(75,80,12,460);
+  const tokens = getComputedStyle(document.documentElement);
+  ctx.fillStyle = tokens.getPropertyValue('--paper').trim(); ctx.fillRect(0,0,1200,630);
+  ctx.fillStyle = tokens.getPropertyValue('--saffron').trim(); ctx.fillRect(75,80,12,460);
+  ctx.fillStyle = tokens.getPropertyValue('--ink').trim();
   ctx.font = '36px Georgia'; ctx.fillText('MyTaxBuddy',123,145);
   ctx.font = '52px Georgia'; ctx.fillText(document.querySelector('h1')!.textContent!.trim(),123,275,990);
   if (tool.querySelector<HTMLInputElement>('[data-include]')?.checked) {

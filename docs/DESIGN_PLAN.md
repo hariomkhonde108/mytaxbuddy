@@ -75,3 +75,5 @@ The prior indigo draft repeated a dark gradient hero and a dark result card on e
 Independent review tightened the mobile order. The amount and flow stay first, the annual CTC input follows immediately, and the annual legend can use two simple rows. Employer PF belongs in other costs, separate from the employee PF branch. The expanded salary breakdown explains all included amounts.
 
 The supplied visual reference supports a stronger type scale and a clear split between the introduction and the working area. MyTaxBuddy borrows that hierarchy while keeping its own payslip flow, navigation, sentence-case typography and cool-paper palette.
+
+The second reference clarified how fast people should be able to jump to a tool. A short icon-led Quick access strip now follows the payslip. It uses the existing four entry points, without carrying over the reference's sidebar, icons or dashboard content.

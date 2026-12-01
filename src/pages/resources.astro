@@ -12,12 +12,13 @@ const schema = {'@graph':types.map(({category,title}) => ({'@type':'ItemList',na
 const issues = 'https://github.com/hariomkhonde108/mytaxbuddy/issues/new';
 const top = ['Income Tax e-Filing','EPFO Member Passbook','NPS Trust','SEBI registered intermediaries','National Cyber Crime Reporting Portal'];
 ---
-<Layout title="India tax and personal finance resources" desc="Find official filing, PF, NPS and investment portals, plus Indian finance communities and educational channels." schema={schema}>
+<Layout title="India tax and personal finance resources" desc="Find official filing, PF, NPS and investment portals, plus Indian finance communities and educational channels." schema={schema} og="resources">
 <header class="page-title"><span class="tool-glyph"><ToolIcon id="resources" /></span><h1>Know where to check.</h1><p class="lede">Use the Income Tax e-Filing portal to file and verify a return, TRACES for tax certificates, and EPFO for provident fund records. Start with an official source when a decision involves filing, payments or personal information.</p></header>
-<section class="reading"><h2>Which website do I use?</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Quick picks"><table><thead><tr><th scope="col">What you need</th><th scope="col">Where to go</th></tr></thead><tbody>
+<div class="resource-controls"><div class="filter-chips" role="group" aria-label="Filter resources" hidden>{chips.map(chip => <button type="button" data-filter={chip} aria-pressed={chip==='All'}>{chip}</button>)}</div><p id="resource-count" role="status"></p></div>
+<section class="reading resource-quick"><h2>Which website do I use?</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Quick picks"><table><thead><tr><th scope="col">What you need</th><th scope="col">Where to go</th></tr></thead><tbody>
 {top.map(name => {const item = resources.find(entry=>entry.name===name)!;return <tr><td>{item.description}</td><td><a href={item.url} target="_blank" rel="noopener noreferrer">{item.name}</a></td></tr>;})}
 </tbody></table></div></section>
-<div class="filter-chips" role="group" aria-label="Filter resources" hidden>{chips.map(chip => <button type="button" data-filter={chip} aria-pressed={chip==='All'}>{chip}</button>)}</div><p id="resource-count" role="status"></p>
+
 {types.map(({id,category,title}) => <section id={id} data-resource-section><h2>{title}</h2>
 {category==='Government' && <p class="reading">Open the portal directly if you receive an unexpected tax notice or refund message. Never give a card PIN or one-time password through a link in the message. Check notices in your official account.</p>}
 {category==='Communities' && <p class="reading">Search first, then read the sidebar, wiki and pinned threads. Use ranges and leave out personal identifiers. Treat replies as opinions and cross-check them against official sources. Never move money or send documents to someone who approaches you in a private message.</p>}

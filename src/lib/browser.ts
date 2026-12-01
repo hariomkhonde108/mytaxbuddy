@@ -1,3 +1,5 @@
+import { moneyFlow } from './money-flow';
+import { chart } from './chart';
 import { guidedFields } from './guided';
 import { emi, hraExemption, inr, salary, sip, tax, years, type Year } from './calc';
 import payroll from '../data/payroll.json';
@@ -30,22 +32,18 @@ function readHash(resetMissing = false) {
 type Line = [string, string];
 const line = (label: string, value: number): Line => [label, fmt(value)];
 const table = (rows: Line[]) => '<dl class="ledger">' + rows.map(([label,val]) => '<div><dt>' + label + '</dt><dd>' + val + '</dd></div>').join('') + '</dl>';
-const bars = (values: [string,number][]) => {
-  const max = Math.max(1, ...values.map(([,value]) => Math.abs(value)));
-  return '<div class="bars">' + values.map(([label,value]) => '<div><span>' + label + '</span><b>' + fmt(value) + '</b><div class="track" aria-hidden="true"><i style="width:' + Math.abs(value) / max * 100 + '%"></i></div></div>').join('') + '</div>';
-};
 const mobileResult = document.querySelector<HTMLAnchorElement>('.mobile-result')!;
 new IntersectionObserver(([entry]) => { mobileResult.hidden = entry.isIntersecting || entry.boundingClientRect.top > 0; }).observe(summary);
 let showingExample = !location.hash;
 let priorAmount: number | undefined;
 let animation = 0;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-function show(label: string, key: string | number, detail: string, period = '', explanation = '') {
+function show(label: string, key: string | number, detail: string, period = '', explanation = '', flow = '') {
   cancelAnimationFrame(animation);
-  const shorthand = typeof key === 'number' ? abbreviated(key) : '';
-  if (showingExample) label = 'Example · ' + label;
+  const shorthand = typeof key === 'number' && !flow ? abbreviated(key) : '';
+  if (showingExample && !flow) label = 'Example · ' + label;
   summary.innerHTML = '<span>' + label + '</span><strong>' + (typeof key === 'number' ? fmt(key) : key) + '</strong>' +
-    [explanation, shorthand, period].filter(Boolean).map(value => '<small>' + value + '</small>').join('');
+    [explanation, shorthand, period].filter(Boolean).map(value => '<small>' + value + '</small>').join('') + flow;
   const amount = summary.querySelector('strong')!;
   if (typeof key === 'number' && priorAmount !== undefined && key !== priorAmount && !reducedMotion.matches) {
     const from = priorAmount;
@@ -58,8 +56,17 @@ function show(label: string, key: string | number, detail: string, period = '', 
     amount.setAttribute('aria-label',fmt(key));
     animation = requestAnimationFrame(count);
   }
+  if (flow && typeof key === 'number' && priorAmount !== undefined && key !== priorAmount && !reducedMotion.matches) {
+    summary.querySelector('.flow-diagram')?.animate([{opacity:.68},{opacity:1}],{duration:180,easing:'ease-out'});
+  }
   priorAmount = typeof key === 'number' ? key : undefined;
+  const priorWidths = new Map([...breakdown.querySelectorAll<HTMLElement>('[data-segment]')].map(segment => [segment.dataset.segment, segment.style.width]));
   breakdown.innerHTML = detail;
+  if (!reducedMotion.matches) for (const segment of breakdown.querySelectorAll<HTMLElement>('[data-segment]')) {
+    const before = priorWidths.get(segment.dataset.segment);
+    const after = segment.style.width;
+    if (before && before !== after) segment.animate([{width:before},{width:after}],{duration:220,easing:'ease-out'});
+  }
   mobileResult.querySelector('strong')!.textContent = typeof key === 'number' ? fmt(key) : key;
 }
 function render() {
@@ -95,7 +102,7 @@ function render() {
     ]) + '</details>';
     const winner = diff >= 0 ? 'new' : 'old';
     show(diff ? fmt(Math.abs(diff)) + ' less than the other regime' : 'Both regimes have the same tax', Math.min(old.total, modern.total),
-      bars([['New regime', modern.total], ['Old regime', old.total]]) + details('New regime', modern) + details('Old regime', old), period, 'Estimated ' + winner + '-regime tax.');
+      chart([['New regime', modern.total,'outflow'], ['Old regime', old.total,'outflow']], 'Annual tax by regime', 'comparison') + details('New regime', modern) + details('Old regime', old), period, 'Estimated ' + winner + '-regime tax.');
   } else if (root.dataset.tool === 'salary' || root.dataset.tool === 'ctc') {
     const isCtc = root.dataset.tool === 'ctc';
     const s = salary({ year, ctc: n('ctc'), basicPercent: isCtc ? 45 : n('basic'), hraPercent: isCtc ? 40 : n('hra'), variable: n('variable'),
@@ -103,11 +110,12 @@ function render() {
       deductions: n('deductions'), rent: n('rent'), city: val('city'), nps: n('nps'), government: yes('government'),
       tds: yes('manual') ? n('tds') : undefined,
       pfCeiling: val('ceiling') === 'prior' ? payroll.epf.priorCeiling : val('ceiling') === 'current' ? payroll.currentCeiling.amount : undefined });
-    show('Average monthly in-hand pay', s.monthly,
-      bars([['Fixed gross', s.fixed], ['Expected bonus', s.variable], ['Employer costs', s.employerPf + s.gratuity + s.nps], ['Annual in-hand', s.annual]]) +
-      table([line('Basic pay', s.basic), line('HRA', s.hra), line('Special allowance', s.special), line('Employer PF', s.employerPf), line('Gratuity provision', s.gratuity),
-        line('Employer NPS', s.nps), line('Annual gross pay', s.gross), line('Employee PF', s.employeePf), line('Professional tax', n('pt')), line('Annual TDS', s.withholding), line('Annual in-hand pay', s.annual)]) +
-      (isCtc ? '<p>Illustrative pay split using 45% basic pay, HRA at 40% of basic pay, capped PF and the new tax regime.</p><a href="/ctc-to-in-hand-salary-calculator/">Model your own pay split</a>' : ''), period);
+    const hero = root.hasAttribute('data-flow');
+    const payChart = hero ? '' : chart([['Annual in-hand',s.annual,'positive'],['Income tax withheld',s.withholding,'outflow'],['Other payroll deductions',s.employeePf + n('pt'),'deduction'],['Employer costs',s.employerPf + s.gratuity + s.nps,'deduction']], 'Where your annual package goes');
+    show(hero ? 'Estimated monthly take-home' : 'Average monthly in-hand pay', s.monthly, payChart +
+      '<details><summary>See salary breakdown</summary>' + table([line('Basic pay', s.basic), line('HRA', s.hra), line('Special allowance', s.special), line('Employer PF', s.employerPf), line('Gratuity provision', s.gratuity),
+        line('Employer NPS', s.nps), line('Annual gross pay', s.gross), line('Employee PF', s.employeePf), line('Professional tax', n('pt')), line('Annual TDS', s.withholding), line('Annual in-hand pay', s.annual)]) + '</details>' +
+      (isCtc ? '<p>Illustrative pay split using 45% basic pay, HRA at 40% of basic pay, capped PF and the new tax regime.</p><a href="/ctc-to-in-hand-salary-calculator/">Model your own pay split</a>' : ''), period, '', hero ? moneyFlow(s,n('pt')) : '');
   } else if (root.dataset.tool === 'hra') {
     const h = hraExemption(year, n('basic'), n('hra'), n('rent'), val('city'));
     show('Estimated old-regime exemption', h.exemption,
@@ -116,17 +124,17 @@ function render() {
     const e = emi(n('principal'), n('rate'), Math.floor(n('months')), n('extra'), Math.floor(n('extraMonth')), yes('recurring'));
     const schedule = '<details><summary>Amortisation schedule · ' + e.rows.length + ' payments</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Amortisation schedule"><table><thead><tr><th scope="col">Month</th><th scope="col">Principal</th><th scope="col">Interest</th><th scope="col">Prepaid</th><th scope="col">Balance</th></tr></thead><tbody>' +
       e.rows.map(r => '<tr><th scope="row">' + r.month + '</th><td>' + fmt(r.principal) + '</td><td>' + fmt(r.interest) + '</td><td>' + fmt(r.prepayment) + '</td><td>' + fmt(r.balance) + '</td></tr>').join('') + '</tbody></table></div></details>';
-    show(root.dataset.tool === 'prepay' ? 'Interest saved' : 'Monthly instalment', root.dataset.tool === 'prepay' ? e.saved : e.payment, bars([['Principal', n('principal')], ['Interest', e.interest]]) + table([line('Scheduled EMI', e.payment), line('Interest without prepayment', e.interest + e.saved), line('Interest saved by prepayment', e.saved), ['Months saved', String(e.payment ? Math.floor(n('months')) - e.rows.length : 0)]]) + schedule);
+    show(root.dataset.tool === 'prepay' ? 'Interest saved' : 'Monthly instalment', root.dataset.tool === 'prepay' ? e.saved : e.payment, chart([['Principal',n('principal'),'deduction'],['Interest',e.interest,'outflow']], 'Total loan cost') + table([line('Scheduled EMI', e.payment), line('Interest without prepayment', e.interest + e.saved), line('Interest saved by prepayment', e.saved), ['Months saved', String(e.payment ? Math.floor(n('months')) - e.rows.length : 0)]]) + schedule);
   } else if (root.dataset.tool === 'sip') {
     const s = sip(n('monthly'), n('lump'), n('rate'), Math.floor(n('months')), n('step'), n('inflation'));
-    show('Illustrated future value', s.future, bars([['Invested', s.invested], ['Growth or loss', s.gain]]) + table([line('Value in today’s rupees', s.real)]) + '<p>This is an illustration. Returns fluctuate.</p>');
+    show('Illustrated future value', s.future, chart([['Invested',s.invested,'deduction'],[s.gain < 0 ? 'Value lost' : 'Growth',s.gain,s.gain < 0 ? 'outflow' : 'positive']], s.gain < 0 ? 'Investment and loss' : 'Projected investment value') + table([line('Value in today’s rupees', s.real)]) + '<p>This is an illustration. Returns fluctuate.</p>');
   } else if (root.dataset.tool === 'ppf') {
     const p = ppf(n('deposit'), n('rate'), yes('later'));
     show('Illustrated PPF balance', p.balance,
-      bars([['Deposits', p.deposited], ['Interest', p.balance - p.deposited]]) + table([line('Annual deposit used', p.contribution)]));
+      chart([['Deposits',p.deposited,'deduction'],['Interest',p.balance - p.deposited,'positive']], 'Projected PPF balance') + table([line('Annual deposit used', p.contribution)]));
   } else if (root.dataset.tool === 'deposit') {
     const d = deposits(n('deposit'), n('rate'), Math.floor(n('months')), val('kind') === 'rd');
-    show('Estimated maturity value', d.balance, bars([['Deposited', d.deposited], ['Interest before tax', d.balance - d.deposited]]));
+    show('Estimated maturity value', d.balance, chart([['Deposited',d.deposited,'deduction'],['Interest before tax',d.balance - d.deposited,'positive']], 'Estimated maturity value'));
   } else if (root.dataset.tool === 'housing') {
     const h = housing(n('pay'), n('commitments'), n('ratio'), n('price'), n('ltv'), n('rate'), Math.floor(n('months')));
     show('Illustrated loan amount', h.loan, table([line('Available monthly EMI', h.payment), line('Income-based limit', h.incomeLimit),
@@ -148,7 +156,7 @@ function render() {
   } else if (root.dataset.tool === 'nps') {
     const s = sip(n('monthly'), n('current'), n('rate'), Math.floor(n('months')), 0, 0);
     const annuity = s.future * n('annuity') / 100;
-    show('Illustrated retirement corpus', s.future, bars([['Available before taxes under this split', s.future - annuity], ['Allocated to annuity', annuity]]) +
+    show('Illustrated retirement corpus', s.future, chart([['Available before taxes',s.future - annuity,'positive'],['Allocated to annuity',annuity,'deduction']], 'Illustrated corpus allocation') +
       table([line('Illustrated monthly annuity before tax', annuity * n('payout') / 1200)]));
   } else {
     const business = val('business');

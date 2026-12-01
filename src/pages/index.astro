@@ -4,16 +4,15 @@ import Tool from '../components/Tool.astro';
 import ToolIcon from '../components/ToolIcon.astro';
 import { pages } from '../lib/pages';
 import { brandDescription } from '../lib/brand';
-import { references } from '../lib/reference';
-import { example } from '../lib/examples';
-const sample = example('tax');
-const table = references.tax;
+const popular = ['tax','emi','sip','itr'];
 ---
-<Layout title="Income tax, salary, EMI and SIP calculators for India" desc={brandDescription}>
-  <header class="page-title home-title"><h1>Find the tax regime that costs you less.</h1><p class="lede">On ₹12 lakh of ordinary salary, an eligible resident can owe {sample.result} under the new regime for tax year 2026–27. Try your salary below.</p></header>
-  <Tool id="tax" />
-  <section class="how-strip" aria-label="How the calculator works"><article><h2>Start with gross pay</h2><p>Use the annual amount before payroll deductions.</p></article><article><h2>Compare both regimes</h2><p>See how standard deductions, rebates and eligible claims affect each bill.</p></article><article><h2>Check the sources</h2><p><a href="/methodology/">See the calculation</a> or <a href="/resources/">find official portals</a>.</p></article></section>
-  <section class="reading"><h2>Income tax at common salaries</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Tax estimates by salary"><table><caption>{table.caption}</caption><thead><tr>{table.head.map(title => <th scope="col">{title}</th>)}</tr></thead><tbody>{table.rows.map(([salary,...taxes]) => <tr><th scope="row">{salary}</th>{taxes.map(tax => <td>{tax}</td>)}</tr>)}</tbody></table></div><p class="note">Estimates for information. Confirm filing figures on the official portal or with a qualified professional.</p></section>
-  <section id="tools"><h2>Find another tool</h2><div class="tool-directory">{pages.map(page => <a href={'/' + page.slug + '/'}><span class="tool-glyph"><ToolIcon id={page.id} /></span><span><strong>{page.title}</strong><small>{page.desc}</small></span><span aria-hidden="true">↗</span></a>)}</div></section>
-  <section class="reading"><h2>Work through the numbers privately</h2><p>{brandDescription}</p><p><a href="/privacy/">How privacy works</a> · <a href="/resources/">Where to check your figures</a></p></section>
+<Layout title="Salary, income tax, EMI and SIP calculators for India" desc={brandDescription}>
+  <Tool id="salary" hero>
+    <header slot="lead" class="page-title home-title"><h1>Turn a salary offer into a payslip.</h1><p class="lede">See where your annual offer goes.</p></header>
+  <section slot="after" id="tools" class="home-directory"><h2>Quick access</h2><div class="tool-directory">{pages.filter(page => popular.includes(page.id)).map(page => <a href={'/' + page.slug + '/'} data-quick-tool={page.id}><span class="tool-glyph"><ToolIcon id={page.id} /></span><strong>{page.title}</strong></a>)}</div>
+  <details><summary>See all tools</summary><ul>{pages.filter(page => !popular.includes(page.id)).map(page => <li><a href={'/' + page.slug + '/'}>{page.title}</a></li>)}</ul></details></section>
+  </Tool>
+  <section class="home-check"><div><h2>Would another tax regime change your pay?</h2><p>Compare both regimes using the same salary and your eligible deductions.</p></div><a href="/income-tax-calculator/">Compare income tax regimes</a></section>
+
+  <section class="reading home-trust"><h2>Check the numbers for yourself</h2><p>{brandDescription}</p><p><a href="/methodology/">How we calculate</a> <span aria-hidden="true">/</span> <a href="/resources/">Official sources and help</a></p><p class="note">Estimates are for information. Confirm filing figures on the official portal or with a qualified professional.</p></section>
 </Layout>

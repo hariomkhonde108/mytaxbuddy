@@ -79,8 +79,8 @@ test('all tool URLs are discoverable and serve canonical metadata and preview im
   }
 });
 
-test('homepage starts in guided mode and what-if deductions update the estimate', async ({ page }) => {
-  await page.goto('/#gross=1500000');
+test('income tax starts in guided mode and what-if deductions update the estimate', async ({ page }) => {
+  await page.goto('/income-tax-calculator/#gross=1500000');
   await expect(page.locator('#gross')).toBeVisible();
   await expect(page.locator('#age')).toBeHidden();
   await page.getByRole('button', {name:'Continue'}).click();
@@ -131,11 +131,11 @@ test('HTML contains a real example without JavaScript on every tool', async ({ b
   try {
     for (const route of ['',...routes]) {
       await page.goto('/' + (route ? route + '/' : ''));
-      await expect(page.locator('.summary')).toContainText('Example');
+      await expect(page.locator('.summary')).toContainText(route ? 'Example' : 'Estimated monthly take-home');
       await expect(page.locator('.summary strong')).toHaveText(/₹|ITR-1/);
     }
     await page.goto('/');
-    await expect(page.getByRole('heading',{name:'Income tax at common salaries'})).toBeVisible();
+    await expect(page.getByRole('figure',{name:/Annual CTC split/})).toBeVisible();
   } finally { await context.close(); }
 });
 test('resources filters and community questions guard exact inputs', async ({ page }) => {
@@ -162,4 +162,38 @@ test('key pages pass axe in light and dark themes', async ({ page }) => {
       expect(result.violations.map(item=>({id:item.id,nodes:item.nodes.map(node=>node.target)})),route + ' ' + theme).toEqual([]);
     }
   }
+});
+
+test('charts distinguish alternatives from parts and production ignores palette previews', async ({ page }) => {
+  await page.goto('/income-tax-calculator/?theme=plum');
+  await expect(page.locator('html')).not.toHaveAttribute('data-palette','plum');
+  const taxChart=page.getByRole('figure',{name:'Annual tax by regime'});
+  await expect(taxChart.locator('.comparison .chart-track')).toHaveCount(2);
+  await expect(taxChart.locator('.segment')).toHaveClass(['segment tone-outflow','segment tone-outflow']);
+  await page.goto('/ctc-to-in-hand-salary-calculator/');
+  const salaryChart=page.getByRole('figure',{name:'Where your annual package goes'});
+  await expect(salaryChart.locator('.chart-track')).toHaveCount(1);
+  await expect(salaryChart.locator('.segment.tone-positive')).toHaveCount(1);
+  await expect(salaryChart.locator('.segment.tone-deduction')).toHaveCount(2);
+  await page.goto('/emi-calculator/');
+  const loanChart=page.getByRole('figure',{name:'Total loan cost'});
+  await expect(loanChart.locator('.chart-track .segment')).toHaveCount(2);
+});
+
+test('the homepage payslip recalculates and reconciles the four branches', async ({ page }) => {
+  await page.goto('/');
+  const flow = page.getByRole('figure',{name:/Annual CTC split/});
+  await expect(flow).toContainText('₹15,00,000');
+  for (const label of ['Take-home pay','Income tax','Employee PF','Other costs']) await expect(flow).toContainText(label);
+  await expect(flow.locator('.flow-path')).toHaveCount(4);
+  await page.locator('#ctc').fill('1800000');
+  await expect(flow).toContainText('₹18,00,000');
+  const amounts = await flow.locator('dd').allTextContents();
+  expect(Math.abs(amounts.reduce((total, amount) => total + Number(amount.replace(/[^\d-]/g,'')),0) - 1800000)).toBeLessThanOrEqual(2);
+  await page.setViewportSize({width:375,height:800});
+  await expect(page.locator('#ctc')).toBeVisible();
+  const form = await page.locator('.payslip-hero form').boundingBox();
+  const breakdown = await page.locator('.payslip-hero .breakdown').boundingBox();
+  expect(breakdown!.y).toBeGreaterThanOrEqual(form!.y + form!.height);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
