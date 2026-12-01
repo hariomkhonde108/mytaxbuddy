@@ -46,3 +46,10 @@ describe('sip', () => {
   it('discounts ₹11,000 one year at 10% inflation to ₹10,000', () => expect(sip(0,11000,0,12,0,10).real).toBeCloseTo(10000));
   it('halves ₹10,000 in one year at −50% return', () => expect(sip(0,10000,-50,12,0,0).future).toBeCloseTo(5000));
 });
+
+it('matches the published salary examples and what-if deduction', () => {
+  expect(tax({year:'2026-27',gross:1000000,regime:'new'}).total).toBe(0);
+  expect(tax({year:'2026-27',gross:1000000,regime:'old'}).total).toBe(106600);
+  expect(tax({year:'2026-27',gross:1500000,deductions:543750,regime:'old'}).total).toBe(97500);
+  expect(tax({year:'2026-27',gross:1500000,deductions:150000,regime:'old'}).total).toBe(210600);
+});

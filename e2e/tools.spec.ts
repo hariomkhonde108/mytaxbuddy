@@ -78,3 +78,49 @@ test('all tool URLs are discoverable and serve canonical metadata and preview im
     expect(preview.headers()['content-type']).toContain('image/png');
   }
 });
+
+test('homepage starts in guided mode and what-if deductions update the estimate', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#gross')).toBeVisible();
+  await expect(page.locator('#age')).toBeHidden();
+  await page.getByRole('button', {name:'Continue'}).click();
+  await expect(page.locator('#age')).toBeFocused();
+  await page.getByRole('button', {name:/Try a what-if/}).click();
+  await expect(page.locator('#saving')).toBeFocused();
+  await page.locator('#saving').fill('150000');
+  await expect(page.locator('#saving')).toHaveValue('1,50,000');
+  await expect(page.getByText('₹1,13,100 less than the other regime')).toBeVisible();
+});
+test('local plan saves, compares and clears scenarios', async ({ page }) => {
+  await page.goto('/my-plan/');
+  await page.getByRole('textbox', {name:'Scenario name'}).fill('Offer A');
+  await page.getByRole('spinbutton', {name:'Annual cost to company (₹)'}).fill('1200000');
+  await page.getByRole('button', {name:'Save scenario'}).click();
+  await page.reload();
+  await expect(page.getByRole('columnheader', {name:'Offer A'})).toBeVisible();
+  await expect(page.getByRole('rowheader', {name:'Monthly EMI budget'})).toBeVisible();
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('button',{name:'Clear my data'}).click();
+  await expect(page.getByRole('columnheader', {name:'Offer A'})).toHaveCount(0);
+});
+test('ITR checklist persists and calendar serves a verified reminder', async ({ page, request }) => {
+  await page.goto('/which-itr-form-should-i-file/');
+  await page.getByRole('checkbox',{name:/Form 16/}).check();
+  await page.reload();
+  await expect(page.getByRole('checkbox',{name:/Form 16/})).toBeChecked();
+  const event = await request.get('/calendar/salary-certificate.ics');
+  expect(await event.text()).toContain('DTSTART;VALUE=DATE:20270615');
+  expect(await event.text()).toContain('BEGIN:VALARM');
+});
+test('command palette and answer pages expose canonical guidance', async ({ page, request }) => {
+  await page.goto('/');
+  await page.keyboard.press('Control+k');
+  await page.getByRole('searchbox').fill('take-home');
+  await expect(page.getByRole('dialog').getByRole('link',{name:'CTC to in-hand salary'})).toBeVisible();
+  const sitemap = await request.get('/sitemap.xml');
+  expect(await sitemap.text()).toContain('/learn/tax-on-10-lakh-salary/');
+  const answer = await request.get('/learn/tax-on-10-lakh-salary/');
+  expect(await answer.text()).toContain('₹9,25,000');
+  const llms = await request.get('/llms-full.txt');
+  expect(await llms.text()).toContain('MyTaxBuddy');
+});

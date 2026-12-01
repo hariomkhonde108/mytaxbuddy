@@ -16,7 +16,7 @@ const steps = guidedFields[id];
         const currency = field.label.includes('(₹)');
         return <div class="field" data-question={step} hidden={step !== 0}>
           <label for={field.name}>{field.label.replace(' (₹)','')}</label>
-          {hints[field.name] && <small id={field.name + '-hint'}>{hints[field.name]}</small>}
+          {hints[field.name] && <small id={field.name + '-hint'}>{hints[field.name]} {field.name === 'hra' && <a href="/learn/what-is-hra/">How HRA works</a>}</small>}
           {field.options ? <select id={field.name} name={field.name} aria-describedby={hints[field.name] ? field.name + '-hint' : undefined}>
             {field.options.map(([value,label]) => <option value={value} selected={value === field.value}>{label}</option>)}
           </select> : currency ? <div class="money"><span aria-hidden="true">₹</span><input id={field.name} name={field.name} type="text" inputmode="numeric" aria-describedby={hints[field.name] ? field.name + '-hint' : undefined} data-min={field.min ?? 0} data-max={field.max} value={inr.format(Number(field.value)).replace('₹','')} /></div>

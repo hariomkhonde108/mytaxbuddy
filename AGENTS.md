@@ -125,3 +125,7 @@ Use any skills available to you for frontend design, testing, accessibility revi
 ## Deployment update
 
 The user selected Vercel and will deploy the site there. Use the instructions in README.md.
+
+## Current site
+
+The public brand is MyTaxBuddy. The rebrand includes guided inputs, device-only scenarios and checklists, a sourced calendar, answer pages and discovery endpoints. See DESIGN.md and docs/LAUNCH_PLAYBOOK.md. Keep analytics off while the no-third-party-request policy applies.

@@ -42,7 +42,8 @@ function show(label: string, key: string | number, detail: string, period = '') 
 }
 function render() {
   for (const slider of sliders) {
-    const control = controls.find(c => c.name === slider.dataset.for)!;
+    const control = controls.find(c => c.name === slider.dataset.for);
+    if (!(control instanceof HTMLInputElement)) continue;
     const numeric = safeValue(control, control.value);
     slider.max = String(Math.min(Number(control.dataset.max ?? control.max), Math.max(Number(slider.max), Number(numeric))));
     slider.value = numeric;
