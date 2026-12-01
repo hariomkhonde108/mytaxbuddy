@@ -8,3 +8,5 @@
 - Redesign release. Direct HTTPS checks timed out on the EPFO member portal and Ministry of Finance homepage. The National Savings Institute was identifiable from its official pages but its direct check failed TLS verification. The hub identifies these limits and points to working official alternatives.
 - IndiaTax had recent discussion, but current moderation could not be established confidently. Additional creator channels require evidence of recent activity and educational fit before being listed.
 - The optional Hindi interface remains pending native-language proofreading. Hindi learning resources are available in the hub.
+
+- The RBI complaints endpoint responded on the first pass and timed out on a retry. The Department of Economic Affairs small-savings page was accessible through the web verification service, while the direct Node check reported a certificate-chain error. Link checks remain advisory and do not disable TLS verification.

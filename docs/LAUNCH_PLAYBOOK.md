@@ -7,4 +7,5 @@
 5. Publish short explainer videos with reproducible examples. Invite finance bloggers and student communities to test a relevant tool and give independent feedback. Earn mentions by offering a reliable reference.
 6. Review indexed URLs, clicks and branded queries monthly. Run the AI visibility prompts. Crawler access, structured data and mentions do not guarantee inclusion.
 
-Cloudflare Web Analytics is the only proposed analytics provider. Enable it only after deciding how to reconcile page-view collection with the current no-third-party-request policy and updating privacy disclosures. Its page-view reporting does not measure individual calculator steps. Keep financial inputs, scenario names, share fragments and form progress out of analytics. No analytics beacon is present in this release.
+Production now uses Vercel Speed Insights for page-performance measurements. This is the sole telemetry integration. It removes query and fragment data from event URLs and does not read inputs. There is no calculator-step or cross-site tracking.
+

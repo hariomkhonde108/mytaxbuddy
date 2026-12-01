@@ -49,3 +49,9 @@ button:hover{border-color:var(--accent)}.primary:hover{filter:brightness(1.12)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
 .input-feedback{color:var(--warm);font-size:.87rem;margin:.4rem 0}.input-feedback:empty{display:none}
+
+@supports (content-visibility:auto){
+ .tool-directory,.result-next,.community-panel,.tool ~ .reading,.tool ~ .how-strip{content-visibility:auto;contain-intrinsic-size:auto 260px}
+}
+
+.resource-card h3 a,.resource-feedback a{display:inline-flex;min-height:44px;align-items:center;gap:.4rem}
