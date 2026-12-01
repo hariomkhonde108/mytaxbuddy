@@ -130,6 +130,8 @@
     "lastVerified": "2026-12-01",
     "savingsLimit": 150000,
     "healthUpperLimit": 100000,
-    "homeInterestLimit": 200000
+    "homeInterestLimit": 200000,
+    "healthSource": "https://www.incometaxindia.gov.in/documents/20117/43006/Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf/b6240d88-c54c-d2b6-04ee-5703d0bcde4f#page=162",
+    "interestSource": "https://www.incometaxindia.gov.in/w/section-22-211"
   }
 }

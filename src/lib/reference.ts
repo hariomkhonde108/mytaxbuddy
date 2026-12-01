@@ -6,7 +6,7 @@ const fmt = (value: number) => inr.format(value);
 const moneyRows = (values: number[], fn: (value: number) => number) => values.map(value => [fmt(value),fmt(fn(value))]);
 const offer = (ctc: number) => salary({year,ctc,basicPercent:45,hraPercent:40,variable:0,pt:0,pf:'capped',regime:'new',deductions:0,rent:0,city:'',nps:0,government:false}).monthly;
 const rbi = 'https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12939';
-const sebi = 'https://investor.sebi.gov.in/calculators/SIP_Calculator.html';
+const sebi = 'https://investor.sebi.gov.in/calculators/sip_calculator.html';
 export const references: Record<string,{source:string,caption:string,head:string[],rows:string[][],scope?:string}> = {
   tax:{source:years[year].rates.source,caption:'Ordinary gross salary, resident under 60, standard deduction only, tax year 2026–27',head:['Salary','New regime','Old regime'],rows:[8,12,15,20,30].map(lakh=>[fmt(lakh*1e5),...(['new','old'] as const).map(regime=>fmt(tax({year,gross:lakh*1e5,regime}).total))]),scope:'For ordinary salaried income. Special-rate income and complex tax situations require a separate calculation.'},
   salary:{source:payroll.currentCeiling.source,caption:'Illustrative monthly cash after payroll deductions under the new regime',head:['Annual offer','Average monthly take-home'],rows:moneyRows([8e5,12e5,15e5],offer)},

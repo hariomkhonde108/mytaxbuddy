@@ -10,11 +10,13 @@ const steps = guidedFields[id];
   <form autocomplete="off" class="parameters" inert>
     <div class="modebar"><span data-progress>Question 1 of {steps.length}</span><button type="button" data-mode aria-pressed="false">Detailed mode</button></div>
     <progress data-steps max={steps.length} value="1" aria-label="Calculator progress"></progress>
+    <p data-refinement-intro hidden>Try eligible deductions and see both tax bills update. Enter only amounts you qualify to claim.</p>
     <div class="fields">
       {fields[id].map(field => {
         const step = steps.indexOf(field.name);
         const currency = field.label.includes('(₹)');
-        return <div class="field" data-question={step} hidden={step !== 0}>
+        const refinement = id === "tax" && ["saving","health","nps","government","hra","rent","city","basic","interest"].includes(field.name);
+        return <div class="field" data-refinement={refinement ? "" : undefined} data-question={step} hidden={step !== 0}>
           <label for={field.name}>{field.label.replace(' (₹)','')}</label>
           {hints[field.name] && <small id={field.name + '-hint'}>{hints[field.name]} {field.name === 'hra' && <a href="/learn/what-is-hra/">How HRA works</a>}</small>}
           {field.options ? <select id={field.name} name={field.name} aria-describedby={hints[field.name] ? field.name + '-hint' : undefined}>

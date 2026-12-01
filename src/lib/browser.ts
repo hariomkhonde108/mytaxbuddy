@@ -179,25 +179,27 @@ const mode = form.querySelector<HTMLButtonElement>('[data-mode]')!;
 const back = form.querySelector<HTMLButtonElement>('[data-back]')!;
 const next = form.querySelector<HTMLButtonElement>('[data-next]')!;
 let step = 0;
+let whatIf = false;
 let detailed = localStorage.getItem('mtb:mode') === 'detailed';
 function guide() {
-  form.dataset.detailed = String(detailed);
-  mode.setAttribute('aria-pressed', String(detailed));
-  mode.textContent = detailed ? 'Guided mode' : 'Detailed mode';
-  for (const question of questions) question.hidden = !detailed && Number(question.dataset.question) !== step;
+  form.dataset.detailed = String(detailed || whatIf);
+  form.querySelector<HTMLElement>('[data-refinement-intro]')!.hidden = !whatIf;
+  mode.setAttribute('aria-pressed', String(detailed && !whatIf));
+  mode.textContent = detailed && !whatIf ? 'Guided mode' : 'Detailed mode';
+  for (const question of questions) question.hidden = whatIf ? !question.hasAttribute('data-refinement') : !detailed && Number(question.dataset.question) !== step;
   progress.value = step + 1;
-  form.querySelector('[data-progress]')!.textContent = detailed ? 'All inputs' : 'Question ' + (step + 1) + ' of ' + steps.length;
+  form.querySelector('[data-progress]')!.textContent = whatIf ? 'Reduce your tax · What-if' : detailed ? 'All inputs' : 'Question ' + (step + 1) + ' of ' + steps.length;
   back.hidden = step === 0;
   next.textContent = step === steps.length - 1 ? 'See result' : 'Continue';
 }
-mode.addEventListener('click', () => { detailed = !detailed; localStorage.setItem('mtb:mode', detailed ? 'detailed' : 'guided'); guide(); });
+mode.addEventListener('click', () => { detailed = whatIf || !detailed; whatIf = false; localStorage.setItem('mtb:mode', detailed ? 'detailed' : 'guided'); guide(); });
 back.addEventListener('click', () => { step--; guide(); form.querySelector<HTMLElement>('.field:not([hidden]) [name]')?.focus(); });
 next.addEventListener('click', () => {
   if (step === steps.length - 1) { summary.tabIndex = -1; summary.focus(); root.dispatchEvent(new Event('mtb:completed')); return; }
   step++; guide(); form.querySelector<HTMLElement>('.field:not([hidden]) [name]')?.focus();
 });
 document.querySelector('[data-what-if]')?.addEventListener('click', () => {
-  detailed = true; guide();
+  whatIf = true; guide();
   form.querySelector<HTMLElement>('[name=saving]')?.focus();
 });
 form.inert = false;
