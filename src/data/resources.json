@@ -1,0 +1,650 @@
+[
+  {
+    "name": "Income Tax e-Filing",
+    "url": "https://www.incometax.gov.in/iec/foportal/",
+    "description": "File and verify returns, review AIS and Form 26AS, and check refunds.",
+    "group": "File taxes",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Tax"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "Income Tax Department",
+    "url": "https://www.incometaxindia.gov.in/",
+    "description": "Find legislation, circulars, notified forms and plain-language tax guidance.",
+    "group": "File taxes",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Tax"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "TRACES",
+    "url": "https://traces.tdscpc.gov.in/",
+    "description": "Access tax deducted at source statements and certificates.",
+    "group": "File taxes",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Tax"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "ITR forms and utilities",
+    "url": "https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns",
+    "description": "Find notified forms and approved return utilities by assessment year.",
+    "group": "File taxes",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Tax"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "e-Filing help and FAQs",
+    "url": "https://www.incometax.gov.in/iec/foportal/help",
+    "description": "Get step-by-step portal help and filing answers.",
+    "group": "File taxes",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Tax"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "Official income tax calculator",
+    "url": "https://www.incometax.gov.in/iec/foportal/income-tax-calculator",
+    "description": "Cross-check an income tax calculation on the department portal.",
+    "group": "File taxes",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Tax"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "e-Pay Tax guide",
+    "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/e-pay-tax",
+    "description": "Find the official steps for paying tax online.",
+    "group": "File taxes",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Tax"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "Protean PAN services",
+    "url": "https://tinpan.proteantech.in/",
+    "description": "Apply for PAN or correct details using an authorised service.",
+    "group": "Documents",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Tax"
+    ],
+    "whyListed": "Authorised service provider or recognised industry route.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "UTIITSL PAN services",
+    "url": "https://www.pan.utiitsl.com/",
+    "description": "Use the other authorised application and correction service.",
+    "group": "Documents",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Tax"
+    ],
+    "whyListed": "Authorised service provider or recognised industry route.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "Protean TIN and TAN information",
+    "url": "https://tinpan.proteantech.in/",
+    "description": "Find PAN, TAN and Tax Information Network services, formerly associated with NSDL e-Gov.",
+    "group": "Documents",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Tax"
+    ],
+    "whyListed": "Authorised service provider or recognised industry route.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "DigiLocker",
+    "url": "https://www.digilocker.gov.in/",
+    "description": "Retrieve documents from participating government issuers.",
+    "group": "Documents",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Tax"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "Employees’ Provident Fund Organisation",
+    "url": "https://www.epfo.gov.in/",
+    "description": "Find PF rules, employer guidance and member services.",
+    "group": "Salary and retirement",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "EPFO UAN Member Portal",
+    "url": "https://unifiedportal-mem.epfindia.gov.in/memberinterface/",
+    "description": "Manage member KYC, claims and withdrawals. Use the EPFO passbook service for balances.",
+    "group": "Salary and retirement",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "whyListed": "Official EPFO member destination. The link checker sometimes times out; open Member UAN from the EPFO homepage if needed.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "EPFO Member Passbook",
+    "url": "https://passbook.epfindia.gov.in/MemberPassBook/login",
+    "description": "Check credited provident fund contributions and your passbook.",
+    "group": "Salary and retirement",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "NPS Trust",
+    "url": "https://npstrust.org.in/",
+    "description": "Find National Pension System rules, subscriber support and links to recordkeepers.",
+    "group": "Salary and retirement",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "Protean NPS CRA",
+    "url": "https://www.npscra.proteantech.in/",
+    "description": "Find subscriber guides and access the Protean recordkeeping portal.",
+    "group": "Salary and retirement",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "whyListed": "Authorised service provider or recognised industry route.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "KFintech NPS CRA",
+    "url": "https://nps.kfintech.in/",
+    "description": "Access the Central Recordkeeping Agency service if your NPS account uses KFintech.",
+    "group": "Salary and retirement",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "whyListed": "Authorised service provider or recognised industry route.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "CAMS NPS CRA",
+    "url": "https://www.camsnps.com/",
+    "description": "Access the Central Recordkeeping Agency service if your NPS account uses CAMS.",
+    "group": "Salary and retirement",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "whyListed": "Authorised service provider or recognised industry route.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "GST portal",
+    "url": "https://www.gst.gov.in/",
+    "description": "Register, file returns and use GST taxpayer services.",
+    "group": "Business and policy",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Tax"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "Union Budget",
+    "url": "https://www.indiabudget.gov.in/",
+    "description": "Read the Budget, Finance Bill and explanatory materials.",
+    "group": "Business and policy",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Tax"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "Ministry of Finance",
+    "url": "https://finmin.gov.in/",
+    "description": "Find ministry updates and policy announcements.",
+    "group": "Business and policy",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Tax"
+    ],
+    "whyListed": "Official ministry address. The automated check timed out; use the Union Budget or Department of Economic Affairs links if it is unavailable.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "SEBI Investor",
+    "url": "https://investor.sebi.gov.in/",
+    "description": "Learn the basics of securities markets and investor rights.",
+    "group": "Invest and save",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "SEBI registered intermediaries",
+    "url": "https://www.sebi.gov.in/intermediaries.html",
+    "description": "Check the registration category and details of advisers or intermediaries.",
+    "group": "Invest and save",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "SEBI SCORES",
+    "url": "https://scores.sebi.gov.in/",
+    "description": "File and track a securities-market complaint after raising it with the entity.",
+    "group": "Invest and save",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/",
+    "description": "Find bank regulations, circulars and public notices.",
+    "group": "Invest and save",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "RBI Kehta Hai",
+    "url": "https://www.rbi.org.in/commonperson/English/Scripts/rbikehtahai.aspx",
+    "description": "Read consumer education material about banking and fraud.",
+    "group": "Invest and save",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "RBI Sachet",
+    "url": "https://sachet.rbi.org.in/",
+    "description": "Check whether a deposit-taking entity is authorised and report suspicious activity.",
+    "group": "Invest and save",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "RBI Complaint Management System",
+    "url": "https://cms.rbi.org.in/cms/indexpage.html",
+    "description": "Submit eligible complaints under the RBI Ombudsman scheme.",
+    "group": "Invest and save",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "AMFI Investor Corner",
+    "url": "https://www.amfiindia.com/investor",
+    "description": "Find mutual fund education and investor information from the industry association.",
+    "group": "Invest and save",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "whyListed": "Authorised service provider or recognised industry route.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "AMFI KYC guidance",
+    "url": "https://www.amfiindia.com/kyc",
+    "description": "Find the recognised KYC routes before opening a mutual fund account.",
+    "group": "Invest and save",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "whyListed": "Authorised service provider or recognised industry route.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "India Post savings schemes",
+    "url": "https://www.indiapost.gov.in/banking-services/savings",
+    "description": "Find PPF, Sukanya Samriddhi, NSC and other post office schemes.",
+    "group": "Invest and save",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "National Savings Institute",
+    "url": "https://www.nsiindia.gov.in/",
+    "description": "Read official small savings scheme rules and interest information.",
+    "group": "Invest and save",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "whyListed": "Official institute under the Department of Economic Affairs. Its direct link failed TLS verification in the automated check. Use India Post or the Department of Economic Affairs if your browser shows a warning.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "National Cyber Crime Reporting Portal",
+    "url": "https://cybercrime.gov.in/",
+    "description": "Report online fraud and other cybercrime to the government portal.",
+    "group": "Fraud and safety",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "National Consumer Helpline",
+    "url": "https://consumerhelpline.gov.in/public/",
+    "description": "Seek help with consumer complaints and disputes.",
+    "group": "Fraud and safety",
+    "category": "Government",
+    "language": [
+      "English"
+    ],
+    "tags": [],
+    "whyListed": "Official government or regulator destination.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "Department of Economic Affairs small savings",
+    "url": "https://dea.gov.in/budget-division/475",
+    "category": "Government",
+    "group": "Invest and save",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "description": "Find government notifications on small savings and related policy.",
+    "whyListed": "Official Ministry of Finance alternative for small savings information.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "r/PersonalFinanceIndia",
+    "url": "https://www.reddit.com/r/personalfinanceindia/",
+    "category": "Communities",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Beginners",
+      "Tax"
+    ],
+    "description": "Everyday salary, tax, loans, insurance and budgeting.",
+    "whyListed": "Public feed and beginner wiki checked. Read the wiki and use the current money thread when the rules call for it.",
+    "group": "Communities",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "r/IndiaInvestments",
+    "url": "https://www.reddit.com/r/IndiaInvestments/",
+    "category": "Communities",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing",
+      "Beginners"
+    ],
+    "description": "Indian mutual funds, investing, capital gains and retirement products.",
+    "whyListed": "Public feed and recurring advice thread checked. Start with the wiki and use the pinned thread for personal queries.",
+    "group": "Communities",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "r/FIREIndia",
+    "url": "https://www.reddit.com/r/FIREIndia/",
+    "category": "Communities",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "description": "Financial independence, retirement assumptions and long-term planning.",
+    "whyListed": "Public feed and November moderator guidance checked. Read the wiki and use the monthly thread for general planning questions.",
+    "group": "Communities",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "Labour Law Advisor",
+    "url": "https://www.youtube.com/@LabourLawAdvisor",
+    "category": "YouTube",
+    "language": [
+      "Hindi"
+    ],
+    "tags": [
+      "Tax",
+      "Beginners"
+    ],
+    "description": "Rishabh Jain and Mandeep Gill’s channel covers salary tax, PF, payroll and employment law in an accessible style.",
+    "whyListed": "Recent uploads checked, including November 2026 activity. The team also sells courses.",
+    "group": "YouTube",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "Finance With Sharan",
+    "url": "https://www.youtube.com/@FinanceWithSharan",
+    "category": "YouTube",
+    "language": [
+      "English",
+      "Hindi"
+    ],
+    "tags": [
+      "Beginners"
+    ],
+    "description": "Sharan Hegde teaches everyday personal finance through skits in English and Hinglish.",
+    "whyListed": "An October 2026 upload was verified. Use this creator and entrepreneur for introductory concepts and check tax specifics against official guidance.",
+    "group": "YouTube",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "Zerodha Varsity",
+    "url": "https://www.youtube.com/@varsitybyzerodha",
+    "category": "YouTube",
+    "language": [
+      "English",
+      "Hindi"
+    ],
+    "tags": [
+      "Beginners",
+      "Investing"
+    ],
+    "description": "Structured education on markets, banking and personal finance.",
+    "whyListed": "Recent channel uploads checked. Start with the educational series and use the companion Varsity lessons for written explanations.",
+    "group": "YouTube",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "Zerodha Varsity text modules",
+    "url": "https://zerodha.com/varsity/",
+    "category": "YouTube",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Beginners",
+      "Investing"
+    ],
+    "description": "Free written companion lessons for the Varsity video material.",
+    "whyListed": "Useful when you want to review a definition or example at your own pace.",
+    "group": "YouTube",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "In The Money by Zerodha",
+    "url": "https://www.youtube.com/@InTheMoneybyZerodha",
+    "category": "YouTube",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing"
+    ],
+    "description": "Long-form investing interviews and discussions about financial decisions.",
+    "whyListed": "Listed by Zerodha. A recent co-published podcast appeared on the official channel. Use interviews to explore ideas and verify specific claims independently.",
+    "group": "YouTube",
+    "lastChecked": "2026-12-01"
+  }
+]

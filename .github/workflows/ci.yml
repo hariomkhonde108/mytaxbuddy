@@ -18,3 +18,6 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+
+      - name: Check external resource links
+        run: node scripts/check-resources.mjs

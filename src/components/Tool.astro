@@ -1,5 +1,6 @@
 ---
 import { example } from '../lib/examples';
+import CommunityHelp from './CommunityHelp.astro';
 import ToolIcon from './ToolIcon.astro';
 import { nextLinks } from '../lib/next';
 import { fields } from '../lib/fields';
@@ -43,6 +44,7 @@ const sample = example(id);
 </section>
 <a class="mobile-result" href="#tool-result" hidden><span>View estimate ↑</span><strong>{sample.result}</strong></a>
 <section class="result-next"><h2>What next?</h2>{id === "tax" && <button type="button" data-what-if>Reduce your tax · Try a what-if</button>}<ul>{nextLinks(id).map(([path,label]) => <li><a data-plan={path === "my-plan" ? "" : undefined} href={'/' + path + '/'}>{label}</a></li>)}</ul><div data-install hidden><p>Install MyTaxBuddy for quick offline access.</p><button type="button" data-install-accept>Install</button> <button type="button" data-install-dismiss>Dismiss</button></div></section>
+{["tax","salary","itr","sip","emi"].includes(id) && <CommunityHelp />}
 <noscript><p>These are example figures. Enable JavaScript to change the inputs.</p></noscript>
 <script src="../lib/browser.ts"></script>
 <script src="../lib/retention.ts"></script>

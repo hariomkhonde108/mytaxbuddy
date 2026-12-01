@@ -67,6 +67,8 @@ function render() {
       basic: n('basic'), hra: n('hra'), rent: n('rent'), city: val('city'), nps: n('nps'), government: yes('government'), professionalTax: n('pt') };
     const old = tax({ ...input, regime: 'old' });
     const modern = tax({ ...input, regime: 'new' });
+    root.dataset.oldTax = String(old.total);
+    root.dataset.newTax = String(modern.total);
     const diff = old.total - modern.total;
     const details = (heading: string, result: typeof old) => '<details><summary>' + heading + ' tax breakdown</summary>' + table([
       line('Standard deduction', result.standard), line('HRA exemption', result.exemptHra), line('Employer NPS deduction', result.npsDeduction), line('Taxable income', result.taxable),
@@ -136,7 +138,7 @@ function render() {
     const resident = val('resident');
     const simple = val('simple');
     const result = business === 'yes' ? 'Check ITR-3 or ITR-4' : business === 'unknown' ? 'Start with your income type' : resident === 'no' || simple === 'no' ? 'Likely ITR-2' : resident === 'yes' && simple === 'yes' ? 'Likely ITR-1' : 'Complete the eligibility questions';
-    show('Likely return form', result, '<p>ITR-4 has separate presumptive-tax eligibility rules. Use the official form instructions below to confirm your choice.</p>', years['2025-26'].label);
+    show('Likely return form', showingExample && business === 'unknown' ? 'Check ITR-1 for a straightforward salaried example' : result, '<p>ITR-4 has separate presumptive-tax eligibility rules. Use the official form instructions below to confirm your choice.</p>', years['2025-26'].label);
   }
 }
 form.addEventListener('submit', event => event.preventDefault());

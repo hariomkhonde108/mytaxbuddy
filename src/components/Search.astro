@@ -1,6 +1,6 @@
 ---
 import { pages } from '../lib/pages';
-const items = [...pages.map(page => [page.slug,page.title,page.desc + (page.id === 'salary' ? ' take-home take home payslip CTC net pay' : '')]),['my-plan','My Plan','Compare job offers'],['tax-calendar','Tax calendar','Dates and reminders'],['learn','Learn','Explainers and worked examples']];
+const items = [...pages.map(page => [page.slug,page.title,page.desc + (page.id === 'salary' ? ' take-home take home payslip CTC net pay' : '')]),['my-plan','My Plan','Compare job offers'],['tax-calendar','Tax calendar','Dates and reminders'],['learn','Learn','Explainers and worked examples'],['resources','Resources','Official portals, communities and YouTube resources']];
 ---
 <button type="button" id="search-open">Search</button>
 <dialog id="site-search" aria-labelledby="search-title"><header><h2 id="search-title">Find a tool</h2><button id="search-close" type="button">Close</button></header><label for="search-input">Search tools and guides</label><input id="search-input" type="search" placeholder="Try take-home pay" /><p id="search-count" aria-live="polite"></p><ul>{items.map(([slug,title,desc]) => <li data-terms={title + ' ' + desc}><a href={'/' + slug + '/'}>{title}</a></li>)}</ul></dialog>

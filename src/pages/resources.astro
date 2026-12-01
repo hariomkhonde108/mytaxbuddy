@@ -1,0 +1,45 @@
+---
+import Layout from '../components/Layout.astro';
+import ToolIcon from '../components/ToolIcon.astro';
+import resources from '../data/resources.json';
+const types = [
+  {id:'official',category:'Government',title:'Official portals and regulated services'},
+  {id:'communities',category:'Communities',title:'Communities to ask'},
+  {id:'youtube',category:'YouTube',title:'Video explainers'}
+];
+const chips = ['All','Government','Communities','YouTube','Hindi','English','Beginners','Tax','Investing'];
+const schema = {'@graph':types.map(({category,title}) => ({'@type':'ItemList',name:title,itemListElement:resources.filter(entry => entry.category === category).map((entry,index) => ({'@type':'ListItem',position:index+1,name:entry.name,url:entry.url}))}))};
+const issues = 'https://github.com/hariomkhonde108/mytaxbuddy/issues/new';
+const top = ['Income Tax e-Filing','EPFO Member Passbook','NPS Trust','SEBI registered intermediaries','National Cyber Crime Reporting Portal'];
+---
+<Layout title="India tax and personal finance resources" desc="Find official filing, PF, NPS and investment portals, plus Indian finance communities and educational channels." schema={schema}>
+<header class="page-title"><span class="tool-glyph"><ToolIcon id="resources" /></span><h1>Know where to check.</h1><p class="lede">Use the Income Tax e-Filing portal to file and verify a return, TRACES for tax certificates, and EPFO for provident fund records. Start with an official source when a decision involves filing, payments or personal information.</p></header>
+<section class="reading"><h2>Which website do I use?</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Quick picks"><table><thead><tr><th scope="col">What you need</th><th scope="col">Where to go</th></tr></thead><tbody>
+{top.map(name => {const item = resources.find(entry=>entry.name===name)!;return <tr><td>{item.description}</td><td><a href={item.url} target="_blank" rel="noopener noreferrer">{item.name}</a></td></tr>;})}
+</tbody></table></div></section>
+<div class="filter-chips" role="group" aria-label="Filter resources" hidden>{chips.map(chip => <button type="button" data-filter={chip} aria-pressed={chip==='All'}>{chip}</button>)}</div><p id="resource-count" role="status"></p>
+{types.map(({id,category,title}) => <section id={id} data-resource-section><h2>{title}</h2>
+{category==='Government' && <p class="reading">Open the portal directly if you receive an unexpected tax notice or refund message. Never give a card PIN or one-time password through a link in the message. Check notices in your official account.</p>}
+{category==='Communities' && <p class="reading">Search first, then read the sidebar, wiki and pinned threads. Use ranges and leave out personal identifiers. Treat replies as opinions and cross-check them against official sources. Never move money or send documents to someone who approaches you in a private message.</p>}
+{category==='YouTube' && <p class="reading">These independent creators are listed for education. A listing does not imply endorsement or partnership. Creators may earn through courses or sponsorships. Check the date on tax videos and confirm current rules on the official portal. Educational videos cannot provide advice for your circumstances.</p>}
+{[...new Set(resources.filter(entry=>entry.category===category).map(entry=>entry.group))].map(group => <div data-resource-group>{category==='Government' && <h3>{group}</h3>}<div class="resource-grid">
+{resources.filter(entry=>entry.category===category && entry.group===group).map(entry => <article class="resource-card" data-resource={[entry.category,...entry.language,...entry.tags].join('|')}>
+<h3><a href={entry.url} target="_blank" rel="noopener noreferrer">{entry.name} <span aria-hidden="true">↗</span></a></h3><p>{entry.description}</p><p>{entry.whyListed}</p><small>{entry.language.join(', ')} · Checked <time datetime={entry.lastChecked}>{entry.lastChecked}</time></small>
+</article>)}
+</div></div>)}
+</section>)}
+<footer class="resource-feedback"><a href={issues+'?title=Suggest%20a%20resource'} target="_blank" rel="noopener noreferrer">Suggest a resource</a> · <a href={issues+'?title=Report%20a%20broken%20resource%20link'} target="_blank" rel="noopener noreferrer">Report a broken link</a></footer>
+</Layout>
+<script>
+const panel = document.querySelector<HTMLElement>('.filter-chips')!;
+const filters = Array.from(panel.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+const items = Array.from(document.querySelectorAll<HTMLElement>('[data-resource]'));
+const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-resource-group], [data-resource-section]')).reverse();
+panel.hidden = false;
+for (const filter of filters) filter.addEventListener('click', () => {
+  for (const other of filters) other.setAttribute('aria-pressed',String(other===filter));
+  for (const item of items) item.hidden = filter.dataset.filter !== 'All' && !item.dataset.resource!.split('|').includes(filter.dataset.filter!);
+  for (const group of groups) group.hidden = !group.querySelector('[data-resource]:not([hidden])');
+  document.querySelector('#resource-count')!.textContent = items.filter(item=>!item.hidden).length + ' resources shown';
+});
+</script>
