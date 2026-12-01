@@ -123,5 +123,13 @@
     "metro": 0.5,
     "other": 0.4,
     "rentFloor": 0.1
+  },
+  "whatIf": {
+    "source": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=185",
+    "asOf": "2026-04-01",
+    "lastVerified": "2026-12-01",
+    "savingsLimit": 150000,
+    "healthUpperLimit": 100000,
+    "homeInterestLimit": 200000
   }
 }

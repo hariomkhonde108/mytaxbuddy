@@ -1,0 +1,17 @@
+---
+import Layout from '../components/Layout.astro';
+---
+<Layout title="My Plan" desc="Save and compare job offers and affordability scenarios on this device.">
+  <header class="page-title"><h1>My Plan</h1><p class="lede">Compare take-home pay, estimated tax and how much you could set aside for an EMI. Scenarios stay in this browser.</p></header>
+  <form id="plan-form" class="plan-form" inert>
+    <label>Scenario name<input name="title" maxlength="60" required placeholder="Offer A" /></label>
+    <label>Annual cost to company (₹)<input name="ctc" type="number" inputmode="numeric" min="1" max="10000000000" required /></label>
+    <label>Share of monthly pay available for EMI (%)<input name="ratio" type="number" min="0" max="100" value="30" required /></label>
+    <button class="primary">Save scenario</button>
+  </form>
+  <p>Estimates use 45% basic pay, capped provident fund, the selected income period and tax regime from your preferences. EMI capacity is a budget assumption before existing debts.</p>
+  <div class="actions"><button id="export" type="button">Export scenarios</button><label class="file-label">Import scenarios <input id="import" type="file" accept=".json,application/json" /></label><button id="clear" type="button">Clear my data</button></div>
+  <p id="plan-status" role="status"></p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Side-by-side scenario comparison"><table id="plans"></table></div>
+</Layout>
+<script src="../lib/plan.ts"></script>

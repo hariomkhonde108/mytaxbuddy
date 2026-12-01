@@ -1,4 +1,5 @@
 ---
+import { nextLinks } from '../lib/next';
 import { fields } from '../lib/fields';
 import { guidedFields, hints } from '../lib/guided';
 import { inr } from '../lib/calc';
@@ -26,7 +27,7 @@ const steps = guidedFields[id];
     </div>
     <div class="actions guided-actions"><button type="button" data-back>Back</button><button type="button" class="primary" data-next>Continue</button></div>
     <details class="result-actions"><summary>Result options</summary>
-      <div class="actions"><button type="button" data-share>Copy result link</button><button type="reset">Reset</button></div>
+      <div class="actions"><button type="button" data-share>Copy result link</button><button type="button" data-card>Download image card</button><label><input type="checkbox" data-include /> Include the headline result in the image</label><button type="reset">Reset</button></div>
       <p class="share-status" aria-live="polite"></p>
     </details>
   </form>
@@ -35,5 +36,7 @@ const steps = guidedFields[id];
     <div class="breakdown"></div>
   </div>
 </section>
+<section class="result-next"><h2>What next?</h2>{id === "tax" && <button type="button" data-what-if>Reduce your tax · Try a what-if</button>}<ul>{nextLinks(id).map(([path,label]) => <li><a data-plan={path === "my-plan" ? "" : undefined} href={'/' + path + '/'}>{label}</a></li>)}</ul><div data-install hidden><p>Install MyTaxBuddy for quick offline access.</p><button type="button" data-install-accept>Install</button> <button type="button" data-install-dismiss>Dismiss</button></div></section>
 <noscript><p>Enable JavaScript to calculate in your browser.</p></noscript>
 <script src="../lib/browser.ts"></script>
+<script src="../lib/retention.ts"></script>

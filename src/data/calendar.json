@@ -1,0 +1,50 @@
+[
+  {
+    "date": "2026-06-15",
+    "id": "advance-june",
+    "title": "Advance tax · June",
+    "detail": "First instalment, if advance tax applies.",
+    "source": "https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-408-6",
+    "lastVerified": "2026-12-01"
+  },
+  {
+    "date": "2026-09-15",
+    "id": "advance-september",
+    "title": "Advance tax · September",
+    "detail": "Second instalment, if advance tax applies.",
+    "source": "https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-408-6",
+    "lastVerified": "2026-12-01"
+  },
+  {
+    "date": "2026-12-15",
+    "id": "advance-december",
+    "title": "Advance tax · December",
+    "detail": "Third instalment, if advance tax applies.",
+    "source": "https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-408-6",
+    "lastVerified": "2026-12-01"
+  },
+  {
+    "date": "2027-03-15",
+    "id": "advance-march",
+    "title": "Advance tax · March",
+    "detail": "Final scheduled instalment, if advance tax applies.",
+    "source": "https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-408-6",
+    "lastVerified": "2026-12-01"
+  },
+  {
+    "date": "2027-06-15",
+    "id": "salary-certificate",
+    "title": "Employer salary tax certificate",
+    "detail": "Form 130 replaces Form 16 for tax year 2026–27.",
+    "source": "https://www.incometaxindia.gov.in/documents/d/guest/form-130-faqs#page=2",
+    "lastVerified": "2026-12-01"
+  },
+  {
+    "date": "2027-07-31",
+    "id": "salaried-return",
+    "title": "Ordinary salaried ITR deadline",
+    "detail": "Statutory deadline for ordinary salaried returns. Check CBDT for extensions.",
+    "source": "https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-263-72",
+    "lastVerified": "2026-12-01"
+  }
+]

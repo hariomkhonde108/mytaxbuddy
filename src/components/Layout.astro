@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import Search from './Search.astro';
 const { title, desc, schema, og = 'index', noIndex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL('/og/' + og + '.png', Astro.site);
@@ -30,11 +31,12 @@ const image = new URL('/og/' + og + '.png', Astro.site);
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
   <a class="brand" href="/"><img src="/mark.svg" width="24" height="24" alt="" />My<span>Tax</span>Buddy</a>
-  <nav aria-label="Main"><a href="/#tools">Tools</a><a href="/methodology/">Methodology</a></nav>
+  <nav aria-label="Main"><a href="/#tools">Tools</a><a href="/my-plan/">My Plan</a></nav>
+  <Search />
   <button type="button" id="theme" aria-pressed="false">Dark mode</button>
 </div></header>
 <main class="wrap" id="main"><slot /></main>
-<footer class="wrap footer"><p>MyTaxBuddy · Personal finance tools for India</p><nav aria-label="About the site"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/disclaimer/">Disclaimer</a></nav></footer>
+<footer class="wrap footer"><p>MyTaxBuddy · Personal finance tools for India</p><nav aria-label="About the site"><a href="/about/">About</a><a href="/tax-calendar/">Tax calendar</a><a href="/learn/">Learn</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/disclaimer/">Disclaimer</a></nav></footer>
 <script>
   const theme = document.querySelector<HTMLButtonElement>('#theme')!;
   const system = matchMedia('(prefers-color-scheme: dark)');

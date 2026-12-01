@@ -1,0 +1,20 @@
+---
+import { pages } from '../lib/pages';
+const items = [...pages.map(page => [page.slug,page.title,page.desc]),['my-plan','My Plan','Compare job offers'],['tax-calendar','Tax calendar','Dates and reminders'],['learn','Learn','Explainers and worked examples']];
+---
+<button type="button" id="search-open">Search</button>
+<dialog id="site-search" aria-labelledby="search-title"><header><h2 id="search-title">Find a tool</h2><button id="search-close" type="button">Close</button></header><label for="search-input">Search tools and guides</label><input id="search-input" type="search" placeholder="Try take-home pay" /><p id="search-count" aria-live="polite"></p><ul>{items.map(([slug,title,desc]) => <li data-terms={title + ' ' + desc}><a href={'/' + slug + '/'}>{title}</a></li>)}</ul></dialog>
+<script>
+const dialog = document.querySelector<HTMLDialogElement>('#site-search')!;
+const input = document.querySelector<HTMLInputElement>('#search-input')!;
+const open = () => { if (!dialog.open) dialog.showModal(); input.focus(); };
+document.querySelector('#search-open')!.addEventListener('click',open);
+document.querySelector('#search-close')!.addEventListener('click',() => dialog.close());
+window.addEventListener('keydown',event => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {event.preventDefault();open();} });
+const entries = Array.from(dialog.querySelectorAll<HTMLElement>('[data-terms]'));
+input.addEventListener('input', () => {
+  const words = input.value.toLowerCase().trim().split(/\s+/);
+  for (const entry of entries) entry.hidden = !words.every(word => entry.dataset.terms!.toLowerCase().includes(word));
+  dialog.querySelector('#search-count')!.textContent = entries.filter(entry => !entry.hidden).length + ' matches';
+});
+</script>

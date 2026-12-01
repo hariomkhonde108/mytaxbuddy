@@ -119,5 +119,13 @@
     "metro": 0.5,
     "other": 0.4,
     "rentFloor": 0.1
+  },
+  "whatIf": {
+    "source": "https://wmstatic-prd.incometaxindia.gov.in/w/deductions-allowable-to-tax-payer",
+    "asOf": "2025-04-01",
+    "lastVerified": "2026-12-01",
+    "savingsLimit": 150000,
+    "healthUpperLimit": 100000,
+    "homeInterestLimit": 200000
   }
 }

@@ -44,7 +44,7 @@ function render() {
   for (const slider of sliders) {
     const control = controls.find(c => c.name === slider.dataset.for)!;
     const numeric = safeValue(control, control.value);
-    slider.max = String(Math.max(Number(slider.max), Number(numeric)));
+    slider.max = String(Math.min(Number(control.dataset.max ?? control.max), Math.max(Number(slider.max), Number(numeric))));
     slider.value = numeric;
     slider.setAttribute('aria-valuetext', fmt(Number(numeric)));
   }
@@ -57,7 +57,7 @@ function render() {
   const year = (val('year') || '2026-27') as Year;
   const period = years[year].label;
   if (root.dataset.tool === 'tax') {
-    const input = { year, gross: n('gross'), age: n('age'), resident: yes('resident'), deductions: n('deductions'),
+    const input = { year, gross: n('gross'), age: n('age'), resident: yes('resident'), deductions: n('deductions') + Math.min(n('saving'), years[year].whatIf.savingsLimit) + Math.min(n('health'), years[year].whatIf.healthUpperLimit) + Math.min(n('interest'), years[year].whatIf.homeInterestLimit),
       basic: n('basic'), hra: n('hra'), rent: n('rent'), city: val('city'), nps: n('nps'), government: yes('government'), professionalTax: n('pt') };
     const old = tax({ ...input, regime: 'old' });
     const modern = tax({ ...input, regime: 'new' });
@@ -194,6 +194,10 @@ back.addEventListener('click', () => { step--; guide(); form.querySelector<HTMLE
 next.addEventListener('click', () => {
   if (step === steps.length - 1) { summary.tabIndex = -1; summary.focus(); root.dispatchEvent(new Event('mtb:completed')); return; }
   step++; guide(); form.querySelector<HTMLElement>('.field:not([hidden]) [name]')?.focus();
+});
+document.querySelector('[data-what-if]')?.addEventListener('click', () => {
+  detailed = true; guide();
+  form.querySelector<HTMLElement>('[name=saving]')?.focus();
 });
 form.inert = false;
 guide();

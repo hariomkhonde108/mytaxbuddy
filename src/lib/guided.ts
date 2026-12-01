@@ -14,5 +14,6 @@ export const hints: Record<string,string> = {
   basic:'Use the eligible base pay from your payslip or offer.', rate:'Enter the annual percentage.',
   principal:'Enter the principal before interest.', monthly:'Enter the amount you expect to invest each month.',
   pf:'Provident Fund is a retirement contribution from salary.', tds:'Tax deducted at source is income tax withheld by payroll.',
+  saving:'Enter only qualifying contributions. Avoid counting these again in other deductions.', health:'Enter your eligible amount. Your limit depends on whom you cover and their age.', interest:'Use eligible interest on a qualifying self-occupied home loan. Scope and limits can vary.',
   pt:'Use the professional tax paid through payroll.', city:'Choose where the rented home is located.'
 };

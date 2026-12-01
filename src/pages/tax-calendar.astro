@@ -1,0 +1,9 @@
+---
+import Layout from '../components/Layout.astro';
+import calendar from '../data/calendar.json';
+const format = new Intl.DateTimeFormat('en-IN',{dateStyle:'long',timeZone:'UTC'});
+---
+<Layout title="India tax calendar for tax year 2026–27" desc="Check advance tax, salary tax certificate and ITR dates and download local calendar reminders.">
+<header class="page-title"><h1>Tax calendar</h1><p class="lede">Statutory dates for tax year 2026–27. Check official updates before relying on a deadline. Calendar apps handle notifications after import.</p></header>
+<div class="reading">{calendar.map(event => <section><h2>{event.title}</h2><p><time datetime={event.date}>{format.format(new Date(event.date))}</time> · {event.detail}</p><p><a href={'/calendar/' + event.id + '.ics'} download>Add to calendar</a> · <a href={event.source}>Official source</a> · Verified <time datetime={event.lastVerified}>{format.format(new Date(event.lastVerified))}</time></p></section>)}</div>
+</Layout>
