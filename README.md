@@ -52,3 +52,15 @@ SIP fell two points below the mobile Performance target in the final full sweep.
 ## Payslip redesign
 
 The [design plan](docs/DESIGN_PLAN.md) records the concept and wireframes. The [design system](DESIGN.md) describes the cool-paper tokens, preview switches and interaction. The [review matrix](docs/screenshots/payslip) covers five pages at 375px, 768px and 1280px in light and dark. Run `npm run test:contrast` for the six palette/mode combinations.
+
+Local mobile Lighthouse on the production build, 1 December 2026. These are synthetic measurements.
+
+| Page | Performance | Accessibility | Best Practices | SEO | LCP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Home | 100 | 100 | 100 | 100 | 0.8 s |
+| Income Tax | 99 | 100 | 100 | 100 | 0.8 s |
+| Salary | 100 | 100 | 100 | 100 | 0.8 s |
+| EMI | 100 | 100 | 100 | 100 | 0.8 s |
+| Resources | 100 | 100 | 100 | 100 | 0.8 s |
+
+Axe reported zero WCAG A and AA violations on nine representative pages in both themes. The two development-only palettes also passed the Home axe check in both modes.
