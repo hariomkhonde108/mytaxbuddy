@@ -1,0 +1,8 @@
+---
+import Layout from '../../components/Layout.astro';
+import { learning } from '../../lib/learning';
+---
+<Layout title="Tax, salary and money explainers" desc="Short worked examples for Indian income tax, salary, EMI, SIP and ITR forms.">
+<header class="page-title"><h1>Learn the numbers</h1></header>
+<div class="tool-list">{learning.map(item => <a href={'/learn/' + item.slug + '/'}><strong>{item.title}</strong><span>{item.description}</span></a>)}</div>
+</Layout>

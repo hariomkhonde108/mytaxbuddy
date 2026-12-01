@@ -14,7 +14,7 @@ Astro emits static HTML. Small native TypeScript modules handle the live tools w
 2. Select Astro and Node.js 24. Vercel reads the build command and `dist` output directory from `vercel.json`.
 3. Set the production environment variable `SITE_URL` to the preferred public origin, such as `https://example.in`. This sets canonical URLs, social images and the sitemap.
 4. Deploy from `main` and confirm the public home page and `/sitemap.xml` load at that exact origin.
-5. Verify the site in Google Search Console and submit `/sitemap.xml`. Inspect the main calculator URLs to confirm Google can fetch them.
+5. Verify the site in Google Search Console and Bing Webmaster Tools, submit `/sitemap.xml`, and inspect the main calculator URLs.
 
 Vercel's static Astro guidance is at https://vercel.com/docs/frameworks/frontend/astro.
 
@@ -24,3 +24,9 @@ Read the applicable Finance Act, Income-tax Act and notified rules before changi
 
 
 Google uses the sitemap as a discovery hint. Use the Search Console Pages report to track indexing and the Performance report to find the actual queries, pages and click-through rates. Add deeper guides only when they answer a distinct question with an original worked example. Follow Google’s [sitemap submission guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) after deploying.
+
+## Local features and search launch
+
+Guided mode gives a live estimate and detailed mode exposes every input. My Plan stores scenarios locally, supports JSON import and export, and clears local preferences on request. The filing checklist stays in the browser. Tax calendar reminders download as iCalendar files. Result cards omit numbers by default. There are no analytics requests.
+
+To submit with IndexNow, set the same `SITE_URL` and `INDEXNOW_KEY` in Vercel and your terminal. Deploy, run `npm run build`, then run `npm run indexnow`. The command checks the deployed key and submits the public sitemap URLs only. See [launch playbook](docs/LAUNCH_PLAYBOOK.md) and [AI visibility checklist](docs/AI_VISIBILITY_CHECKLIST.md).

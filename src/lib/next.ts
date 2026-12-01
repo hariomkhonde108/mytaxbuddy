@@ -6,7 +6,7 @@ const names: Record<string, [string,string]> = {
   payslip:['learn/read-your-payslip','Read your payslip'], calendar:['tax-calendar','See tax deadlines']
 };
 const paths: Record<string,string[]> = {
-  tax:['salary','hra','itr'], salary:['plan','tax','payslip'], ctc:['salary','plan'], itr:['tax','calendar'],
+  tax:['salary','itr'], salary:['plan','tax','payslip'], ctc:['salary','plan'], itr:['tax','calendar'],
   emi:['prepay','plan'], prepay:['emi','plan'], hra:['tax','salary'], housing:['emi','prepay'],
   equity:['itr','tax'], gratuity:['payslip','salary'], nps:['tax','sip'], ppf:['tax','sip'], deposit:['sip','tax'],
   gst:['tax','calendar'], sip:['plan','tax']

@@ -82,3 +82,5 @@ progress{width:100%;height:.55rem;display:block;margin:0 0 1.25rem;accent-color:
 .focused .result-actions input[type=checkbox]{min-height:auto}
 
 #site-search{max-width:min(36rem,calc(100% - 2rem));width:100%;max-height:75vh;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:1.3rem}#site-search::backdrop{background:#14201899}#site-search header{display:flex;align-items:center;justify-content:space-between;gap:1rem}#site-search h2{margin:.2rem 0}#site-search label{display:block;margin:.8rem 0 .3rem}#site-search input{min-height:44px;width:100%;background:var(--paper);border:1px solid var(--line);padding:.5rem}#site-search a{display:inline-flex;min-height:44px;align-items:center}
+
+.reference caption,.reading caption{text-align:left;padding:.5rem;font-weight:650;white-space:normal}.reading th,.reading td{text-align:left;white-space:normal}

@@ -1,0 +1,15 @@
+---
+import Layout from '../../components/Layout.astro';
+import { learning, updated } from '../../lib/learning';
+export function getStaticPaths(){return learning.map(item => ({params:{slug:item.slug},props:{item}}));}
+const {item} = Astro.props;
+const schema = {'@graph':[{'@type':'Article',headline:item.title,description:item.description,datePublished:updated,dateModified:updated,mainEntityOfPage:new URL(Astro.url.pathname,Astro.site).href,publisher:{'@id':new URL('/#organization',Astro.site).href}}]};
+---
+<Layout title={item.title} desc={item.description} schema={schema}>
+<article class="reading"><header class="page-title"><a href="/learn/">Learn</a><h1>{item.title}</h1><p class="lede">{item.description}</p></header>
+<p>{item.body}</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Worked example"><table><tbody>{item.rows.map(([label,value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table></div>
+<p>Last updated <time datetime={updated}>1 December 2026</time> · <a href={item.source}>Official reference</a></p>
+<p class="note">Figures are estimates for information. Check the applicable rules or assumptions before acting.</p>
+<a class="primary" href={'/' + item.tool + '/' + (item.hash ? '#' + item.hash : '')}>Try the calculator</a>
+</article></Layout>

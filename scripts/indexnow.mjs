@@ -1,0 +1,13 @@
+import { readFile } from 'node:fs/promises';
+const site = new URL(process.env.SITE_URL ?? '');
+const key = process.env.INDEXNOW_KEY;
+if (!key || !/^[A-Za-z0-9-]{8,128}$/.test(key) || site.protocol !== 'https:') throw new Error('Set HTTPS SITE_URL and a valid INDEXNOW_KEY.');
+const keyLocation = new URL('/indexnow/' + key + '.txt',site);
+const verification = await fetch(keyLocation);
+if (!verification.ok || (await verification.text()).trim() !== key) throw new Error('Deploy the verification file at ' + keyLocation.href + ' first.');
+const sitemap = await readFile('dist/sitemap.xml','utf8');
+const urlList = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([,url]) => url).filter(url => new URL(url).origin === site.origin);
+if (!urlList.length) throw new Error('Build the sitemap with the same SITE_URL first.');
+const response = await fetch('https://api.indexnow.org/indexnow',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({host:site.host,key,keyLocation:keyLocation.href,urlList})});
+if (!response.ok) throw new Error('IndexNow returned HTTP ' + response.status);
+console.log('IndexNow accepted ' + urlList.length + ' URLs (HTTP ' + response.status + ').');

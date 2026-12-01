@@ -21,7 +21,7 @@ const steps = guidedFields[id];
             {field.options.map(([value,label]) => <option value={value} selected={value === field.value}>{label}</option>)}
           </select> : currency ? <div class="money"><span aria-hidden="true">₹</span><input id={field.name} name={field.name} type="text" inputmode="numeric" aria-describedby={hints[field.name] ? field.name + '-hint' : undefined} data-min={field.min ?? 0} data-max={field.max} value={inr.format(Number(field.value)).replace('₹','')} /></div>
             : <input id={field.name} name={field.name} type="number" inputmode="decimal" min={field.min ?? 0} max={field.max} step={field.step ?? 1} value={field.value} />}
-          {field.slider && <input type="range" data-for={field.name} aria-label={field.label + ' slider'} min="0" max={Math.max(Number(field.value) * 4,100000)} value={field.value} step="any" />}
+          {field.slider && <input type="range" data-for={field.name} aria-label={field.label + ' slider'} min="0" max={Math.min(field.max ?? Infinity, Math.max(Number(field.value) * 4, field.max && field.max <= 200000 ? field.max : 100000))} value={field.value} step="any" />}
         </div>;
       })}
     </div>

@@ -1,10 +1,13 @@
 ---
+import { brandDescription } from '../lib/brand';
+import { pages } from '../lib/pages';
+import { references } from '../lib/reference';
 import Layout from '../components/Layout.astro';
 import { years } from '../lib/calc';
 import payroll from '../data/payroll.json';
 function infoPages() {
   return [
-    { params: { info: 'about' }, props: { title: 'About MyTaxBuddy', body: 'MyTaxBuddy is a set of free calculators for comparing salary offers, income tax, loans and investments in India.' } },
+    { params: { info: 'about' }, props: { title: 'About MyTaxBuddy', body: brandDescription + ' The project is maintained by Hariom Khonde. It publishes reproducible examples and links to official rules so readers can check the reasoning.' } },
     { params: { info: 'privacy' }, props: { title: 'Privacy', body: 'Inputs are processed in your browser and are never sent to our site. A link you copy contains your inputs in its URL fragment. Share only figures you are comfortable disclosing. The browser stores your theme preference and caches public site files for offline use. We use no analytics or tracking scripts.' } },
     { params: { info: 'disclaimer' }, props: { title: 'Disclaimer', body: 'Use these estimates for information. They do not constitute tax or financial advice. Confirm filing figures on the government portal or review decisions with a qualified professional.' } },
     { params: { info: 'methodology' }, props: { title: 'Calculation methodology', body: 'Each calculator explains its formula and includes an example. Tax applies to ordinary salaried income only and rounds taxable income and the final liability to ₹10. Salary uses an annualised PF wage assumption and averages an expected bonus across the year. EMI models monthly reducing balances. SIP uses an effective annual return and month-end contributions.' } },
@@ -18,6 +21,6 @@ const { slug } = Astro.props; const { title, body } = infoPages().find(page => p
     {Object.values(years).map(year => <li>{year.label} · <a href={year.rates.source}>Tax rates</a> · <a href={year.deductions.source}>Deductions and rebates</a> · <a href={year.hra.source}>HRA rules</a> · checked {year.rates.lastVerified}</li>)}
     <li><a href={payroll.epf.source}>EPFO calculation guidance</a></li><li><a href={payroll.currentCeiling.source}>Ministry of Labour wage-ceiling guidance</a></li>
     <li><a href={payroll.gratuity.source}>Code on Social Security</a></li>
-  </ul></section>}</div>
+  </ul></section>}{slug === "methodology" && <section><h2>Formulas by tool</h2>{pages.map(page => <article><h3>{page.title}</h3><p>{page.formula}</p><p><a href={references[page.id].source}>Reference for the calculation</a></p></article>)}</section>}</div>
 </Layout>
 

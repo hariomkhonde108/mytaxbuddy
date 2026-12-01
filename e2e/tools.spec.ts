@@ -71,7 +71,7 @@ test('all tool URLs are discoverable and serve canonical metadata and preview im
     expect(xml).toContain('<loc>' + canonical + '</loc>');
     await expect(page.locator('meta[name=description]')).toHaveAttribute('content', /.+/);
     const structuredData = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '{}');
-    expect(structuredData['@graph'].map((item: Record<string, string>) => item['@type'])).toEqual(['WebApplication','FAQPage']);
+    expect(structuredData['@graph'].map((item: Record<string, string>) => item['@type'])).toEqual(expect.arrayContaining(['Organization','WebSite','BreadcrumbList','WebApplication','FAQPage']));
     const image = await page.locator('meta[property="og:image"]').getAttribute('content');
     const preview = await request.get(new URL(image!).pathname);
     expect(preview.ok()).toBeTruthy();
