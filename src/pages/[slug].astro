@@ -1,0 +1,35 @@
+---
+import Layout from '../components/Layout.astro';
+import Tool from '../components/Tool.astro';
+import ItrGuide from '../components/ItrGuide.astro';
+import { pages } from '../lib/pages';
+export function getStaticPaths() { return pages.map(page => ({ params: { slug: page.slug }, props: { page } })); }
+const { page } = Astro.props;
+const glossary = [
+  ['Basic','Fixed base pay used for parts of payroll and benefits.'],['HRA','House rent allowance, a salary component that can qualify for an old-regime exemption.'],
+  ['LTA','Leave travel allowance for eligible domestic travel, subject to exemption rules.'],['PF','Provident Fund, retirement savings funded through employer and employee contributions.'],
+  ['Gratuity','A service-linked employer benefit. A CTC provision is an estimate of the employer cost.'],
+  ['Variable pay','Compensation that depends on performance, eligibility or other conditions.'],
+  ['Joining bonus','One-time payment for joining, often subject to a repayment clause.'],
+  ['Notice period buyout','Payment in place of some or all of a notice period, as allowed by the employment contract.']
+];
+const schema = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebApplication', name: page.title, url: new URL(Astro.url.pathname, Astro.site).href, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: 'INR' } },
+  { '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: page.q, acceptedAnswer: { '@type': 'Answer', text: page.a } }] }
+] };
+---
+<Layout title={page.title} desc={page.desc} schema={schema} og={page.id}>
+  <header class="page-title"><a href="/#tools">All tools</a><h1>{page.title}</h1><p class="lede">{page.desc}</p></header>
+  <Tool id={page.id} />
+  <p class="note">Use this estimate for information. Confirm tax figures on the official portal or check financial decisions with a qualified professional.</p>
+  <div class="reading">
+    {page.id === 'itr' && <ItrGuide />}
+    {page.id === 'ctc' && <section><h2>Offer letter glossary</h2><dl>{glossary.map(([term,def]) => <><dt>{term}</dt><dd>{def}</dd></>)}</dl></section>}
+    {page.id === 'salary' && <p>PF is Provident Fund. TDS is income tax withheld from pay. The monthly result averages the bonus over 12 months. Check your employer’s PF ceiling for each payslip if it changed during the year.</p>}
+    {page.id === 'tax' && <p>HRA is house rent allowance. NPS is the National Pension System. Enter eligible HRA salary and employer NPS salary on a common base only if your payroll uses that base for both. This estimate is for ordinary salary income.</p>}
+    {page.id === 'sip' && <p><strong>This is an illustration, not a promise.</strong> Returns fluctuate and can be negative.</p>}
+    <section><h2>How it works</h2><p>{page.formula}</p><p>{page.example}</p></section>
+    <section><h2>Common question</h2><details><summary>{page.q}</summary><p>{page.a}</p></details></section>
+    <section><h2>Related tools</h2><ul>{pages.filter(other => other.id !== page.id).map(other => <li><a href={'/' + other.slug + '/'}>{other.title}</a></li>)}</ul></section>
+  </div>
+</Layout>

@@ -1,0 +1,123 @@
+{
+  "label": "FY 2025–26 · AY 2026–27",
+  "rates": {
+    "source": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+    "asOf": "2025-04-01",
+    "lastVerified": "2026-12-01",
+    "old": [
+      [
+        0,
+        0
+      ],
+      [
+        250000,
+        0.05
+      ],
+      [
+        500000,
+        0.2
+      ],
+      [
+        1000000,
+        0.3
+      ]
+    ],
+    "new": [
+      [
+        0,
+        0
+      ],
+      [
+        400000,
+        0.05
+      ],
+      [
+        800000,
+        0.1
+      ],
+      [
+        1200000,
+        0.15
+      ],
+      [
+        1600000,
+        0.2
+      ],
+      [
+        2000000,
+        0.25
+      ],
+      [
+        2400000,
+        0.3
+      ]
+    ],
+    "oldSenior": 300000,
+    "oldSuperSenior": 500000,
+    "cess": 0.04,
+    "oldSurcharge": [
+      [
+        5000000,
+        0.1
+      ],
+      [
+        10000000,
+        0.15
+      ],
+      [
+        20000000,
+        0.25
+      ],
+      [
+        50000000,
+        0.37
+      ]
+    ],
+    "newSurcharge": [
+      [
+        5000000,
+        0.1
+      ],
+      [
+        10000000,
+        0.15
+      ],
+      [
+        20000000,
+        0.25
+      ]
+    ]
+  },
+  "deductions": {
+    "source": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+    "asOf": "2025-04-01",
+    "lastVerified": "2026-12-01",
+    "oldStandard": 50000,
+    "newStandard": 75000,
+    "oldRebate": [
+      500000,
+      12500
+    ],
+    "newRebate": [
+      1200000,
+      60000
+    ],
+    "privateOldNps": 0.1,
+    "governmentNps": 0.14,
+    "newNps": 0.14
+  },
+  "hra": {
+    "source": "https://www.incometaxindia.gov.in/income-from-salary",
+    "asOf": "2025-04-01",
+    "lastVerified": "2026-12-01",
+    "cities": [
+      "Delhi",
+      "Mumbai",
+      "Kolkata",
+      "Chennai"
+    ],
+    "metro": 0.5,
+    "other": 0.4,
+    "rentFloor": 0.1
+  }
+}

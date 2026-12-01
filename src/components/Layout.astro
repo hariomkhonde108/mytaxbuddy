@@ -1,0 +1,57 @@
+---
+import '../styles/site.css';
+const { title, desc, schema, og = 'index', noIndex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/og/' + og + '.png', Astro.site);
+---
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f3e9" />
+  <title>{title} | Rupee Ledger</title>
+  <meta name="description" content={desc} />
+  {noIndex && <meta name="robots" content="noindex" />}
+  <link rel="canonical" href={canonical} />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/mark.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:site_name" content="Rupee Ledger" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={image} />
+  {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="/">Rupee Ledger<span>.</span></a>
+  <nav aria-label="Main"><a href="/#tools">Tools</a><a href="/methodology/">Methodology</a></nav>
+  <button type="button" id="theme" aria-pressed="false">Dark mode</button>
+</div></header>
+<main class="wrap" id="main"><slot /></main>
+<footer class="wrap footer"><p>Rupee Ledger · Personal finance tools for India</p><nav aria-label="About the site"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/disclaimer/">Disclaimer</a></nav></footer>
+<script>
+  const theme = document.querySelector<HTMLButtonElement>('#theme')!;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  function apply() {
+    const dark = (localStorage.getItem('theme') ?? (system.matches ? 'dark' : 'light')) === 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    theme.setAttribute('aria-pressed', String(dark));
+  }
+  apply();
+  system.addEventListener('change', apply);
+  theme.addEventListener('click', () => {
+    localStorage.setItem('theme', document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    apply();
+  });
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => undefined); });
+  }
+</script>
+</body>
+</html>

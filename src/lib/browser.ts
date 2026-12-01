@@ -1,0 +1,124 @@
+import { emi, hraExemption, inr, salary, sip, tax, years, type Year } from './calc';
+import payroll from '../data/payroll.json';
+
+const root = document.querySelector<HTMLElement>('[data-tool]')!;
+const form = root.querySelector<HTMLFormElement>('form')!;
+const summary = root.querySelector<HTMLElement>('.summary')!;
+const breakdown = root.querySelector<HTMLElement>('.breakdown')!;
+const status = root.querySelector<HTMLElement>('.share-status')!;
+const controls = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[name]'));
+const sliders = Array.from(form.querySelectorAll<HTMLInputElement>('[data-for]'));
+const fmt = (n: number) => inr.format(n);
+const abbreviated = (n: number) => Math.abs(n) >= 10000000 ? (n / 10000000).toFixed(2) + ' crore' : Math.abs(n) >= 100000 ? (n / 100000).toFixed(2) + ' lakh' : '';
+function safeValue(control: HTMLInputElement | HTMLSelectElement, value: string) {
+  if (control instanceof HTMLSelectElement) return Array.from(control.options).some(o => o.value === value) ? value : control.value;
+  if (!value.trim() || !Number.isFinite(Number(value))) return '0';
+  return String(Math.min(Number(control.max), Math.max(Number(control.min), Number(value))));
+}
+function readHash(resetMissing = false) {
+  const params = new URLSearchParams(location.hash.slice(1));
+  for (const control of controls) {
+    const value = params.get(control.name);
+    if (control instanceof HTMLSelectElement && resetMissing) control.selectedIndex = Array.from(control.options).findIndex(option => option.defaultSelected);
+    if (control instanceof HTMLInputElement && resetMissing) control.value = control.defaultValue;
+    if (value !== null) control.value = safeValue(control, value);
+  }
+}
+type Line = [string, string];
+const line = (label: string, value: number): Line => [label, fmt(value)];
+const table = (rows: Line[]) => '<dl class="ledger">' + rows.map(([label,val]) => '<div><dt>' + label + '</dt><dd>' + val + '</dd></div>').join('') + '</dl>';
+const bars = (values: [string,number][]) => {
+  const max = Math.max(1, ...values.map(([,value]) => Math.abs(value)));
+  return '<div class="bars">' + values.map(([label,value]) => '<div><span>' + label + '</span><b>' + fmt(value) + '</b><div class="track" aria-hidden="true"><i style="width:' + Math.abs(value) / max * 100 + '%"></i></div></div>').join('') + '</div>';
+};
+function show(label: string, key: string | number, detail: string, period = '') {
+  const shorthand = typeof key === 'number' ? abbreviated(key) : '';
+  summary.innerHTML = '<span>' + label + '</span><strong>' + (typeof key === 'number' ? fmt(key) : key) + '</strong>' +
+    [shorthand, period].filter(Boolean).map(value => '<small>' + value + '</small>').join('');
+  breakdown.innerHTML = detail;
+}
+function render() {
+  for (const slider of sliders) {
+    const control = controls.find(c => c.name === slider.dataset.for)!;
+    slider.max = String(Math.max(Number(slider.max), Number(control.value)));
+    slider.value = control.value;
+  }
+  const val = (name: string) => {
+    const control = controls.find(c => c.name === name);
+    return control ? safeValue(control, control.value) : '';
+  };
+  const n = (name: string) => Number(val(name));
+  const yes = (name: string) => val(name) === 'yes';
+  const year = (val('year') || '2026-27') as Year;
+  const period = years[year].label;
+  if (root.dataset.tool === 'tax') {
+    const input = { year, gross: n('gross'), age: n('age'), resident: yes('resident'), deductions: n('deductions'),
+      basic: n('basic'), hra: n('hra'), rent: n('rent'), city: val('city'), nps: n('nps'), government: yes('government'), professionalTax: n('pt') };
+    const old = tax({ ...input, regime: 'old' });
+    const modern = tax({ ...input, regime: 'new' });
+    const diff = old.total - modern.total;
+    const details = (heading: string, result: typeof old) => '<details><summary>' + heading + ' tax breakdown</summary>' + table([
+      line('Standard deduction', result.standard), line('HRA exemption', result.exemptHra), line('Employer NPS deduction', result.npsDeduction), line('Taxable income', result.taxable),
+      ...result.rows.map(({ from, to, rate, tax: amount }) => line((to ? fmt(from) + ' to ' + fmt(to) : 'Above ' + fmt(from)) + ' · ' + Math.round(rate * 100) + '%', amount)),
+      line('Rebate', result.rebate), line('Rebate marginal relief', result.rebateRelief), line('Surcharge', result.surcharge),
+      line('Surcharge marginal relief', result.relief), line('Health and education cess', result.cess), line('Total tax', result.total)
+    ]) + '</details>';
+    show(diff > 0 ? 'New regime saves' : diff < 0 ? 'Old regime saves' : 'Both regimes have the same tax', Math.abs(diff),
+      bars([['New regime', modern.total], ['Old regime', old.total]]) + details('New regime', modern) + details('Old regime', old), period);
+  } else if (root.dataset.tool === 'salary' || root.dataset.tool === 'ctc') {
+    const isCtc = root.dataset.tool === 'ctc';
+    const s = salary({ year, ctc: n('ctc'), basicPercent: isCtc ? 45 : n('basic'), hraPercent: isCtc ? 40 : n('hra'), variable: n('variable'),
+      pt: n('pt'), pf: isCtc ? 'capped' : val('pf') as 'capped' | 'full' | 'none', regime: val('regime') === 'old' ? 'old' : 'new',
+      deductions: n('deductions'), rent: n('rent'), city: val('city'), nps: n('nps'), government: yes('government'),
+      tds: yes('manual') ? n('tds') : undefined,
+      pfCeiling: val('ceiling') === 'prior' ? payroll.epf.priorCeiling : val('ceiling') === 'current' ? payroll.currentCeiling.amount : undefined });
+    show('Average monthly in-hand pay', s.monthly,
+      bars([['Fixed gross', s.fixed], ['Expected bonus', s.variable], ['Employer costs', s.employerPf + s.gratuity + s.nps], ['Annual in-hand', s.annual]]) +
+      table([line('Basic pay', s.basic), line('HRA', s.hra), line('Special allowance', s.special), line('Employer PF', s.employerPf), line('Gratuity provision', s.gratuity),
+        line('Employer NPS', s.nps), line('Annual gross pay', s.gross), line('Employee PF', s.employeePf), line('Professional tax', n('pt')), line('Annual TDS', s.withholding), line('Annual in-hand pay', s.annual)]) +
+      (isCtc ? '<p>Illustrative pay split using 45% basic pay, HRA at 40% of basic pay, capped PF and the new tax regime.</p><a href="/ctc-to-in-hand-salary-calculator/">Model your own pay split</a>' : ''), period);
+  } else if (root.dataset.tool === 'hra') {
+    const h = hraExemption(year, n('basic'), n('hra'), n('rent'), val('city'));
+    show('Estimated old-regime exemption', h.exemption,
+      table([line('HRA received', n('hra')), line('City-based salary cap', h.locationCap), line('Rent above 10% of eligible salary', h.rentAboveFloor), line('Taxable HRA', n('hra') - h.exemption)]), period);
+  } else if (root.dataset.tool === 'emi') {
+    const e = emi(n('principal'), n('rate'), Math.floor(n('months')), n('extra'), Math.floor(n('extraMonth')));
+    const schedule = '<details><summary>Amortisation schedule · ' + e.rows.length + ' payments</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Amortisation schedule"><table><thead><tr><th scope="col">Month</th><th scope="col">Principal</th><th scope="col">Interest</th><th scope="col">Prepaid</th><th scope="col">Balance</th></tr></thead><tbody>' +
+      e.rows.map(r => '<tr><th scope="row">' + r.month + '</th><td>' + fmt(r.principal) + '</td><td>' + fmt(r.interest) + '</td><td>' + fmt(r.prepayment) + '</td><td>' + fmt(r.balance) + '</td></tr>').join('') + '</tbody></table></div></details>';
+    show('Monthly instalment', e.payment, bars([['Principal', n('principal')], ['Interest', e.interest]]) + table([line('Interest saved by prepayment', e.saved), ['Months saved', String(Math.floor(n('months')) - e.rows.length)]]) + schedule);
+  } else if (root.dataset.tool === 'sip') {
+    const s = sip(n('monthly'), n('lump'), n('rate'), Math.floor(n('months')), n('step'), n('inflation'));
+    show('Illustrated future value', s.future, bars([['Invested', s.invested], ['Growth or loss', s.gain]]) + table([line('Value in today’s rupees', s.real)]) + '<p>This is an illustration. Returns fluctuate.</p>');
+  } else {
+    const business = val('business');
+    const resident = val('resident');
+    const simple = val('simple');
+    const result = business === 'yes' ? 'Check ITR-3 or ITR-4' : business === 'unknown' ? 'Start with your income type' : resident === 'no' || simple === 'no' ? 'Likely ITR-2' : resident === 'yes' && simple === 'yes' ? 'Likely ITR-1' : 'Complete the eligibility questions';
+    show('Likely return form', result, '<p>ITR-4 has separate presumptive-tax eligibility rules. Use the official form instructions below to confirm your choice.</p>', years['2025-26'].label);
+  }
+}
+form.addEventListener('submit', event => event.preventDefault());
+form.addEventListener('input', event => {
+  const target = event.target;
+  if (target instanceof HTMLInputElement && target.dataset.for) controls.find(c => c.name === target.dataset.for)!.value = String(Math.round(Number(target.value)));
+  render();
+});
+form.addEventListener('reset', () => {
+  history.replaceState(null, '', location.pathname);
+  status.textContent = '';
+  requestAnimationFrame(render);
+});
+root.querySelector('[data-share]')!.addEventListener('click', async () => {
+  const url = new URL(location.href);
+  url.hash = new URLSearchParams(controls.map(c => [c.name, safeValue(c, c.value)])).toString();
+  try {
+    await navigator.clipboard.writeText(url.href);
+    status.textContent = 'Link copied. It includes the inputs you entered.';
+  } catch {
+    history.replaceState(null, '', url);
+    status.textContent = 'Copy the link from your address bar. It includes the inputs you entered.';
+  }
+});
+window.addEventListener('hashchange', () => { readHash(true); render(); });
+readHash();
+render();

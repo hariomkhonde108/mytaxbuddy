@@ -1,0 +1,18 @@
+import { years } from './calc';
+type Field = { name: string; label: string; value: number | string; max?: number; min?: number; step?: number; slider?: boolean; options?: [string, string][] };
+const money = (name: string, label: string, value = 0, slider = false): Field => ({ name, label, value, max: 10000000000, slider });
+const number = (name: string, label: string, value: number, max: number, min = 0, step = 1): Field => ({ name, label, value, max, min, step });
+const select = (name: string, label: string, options: [string,string][], value = options[0][0]): Field => ({ name, label, options, value });
+const yes = (name: string, label: string, value = 'no') => select(name, label, [['no','No'],['yes','Yes']], value);
+const year = select('year','Income period',Object.entries(years).map(([key, rules]) => [key, rules.label]));
+const rent = [money('rent','Annual rent (₹)'),select('city','Rented home location',[['','Other location'], ...years['2026-27'].hra.cities.map((city): [string,string] => [city,city])])];
+const nps = [money('nps','Employer NPS contribution (₹)'),yes('government','Central or state government employer?')];
+export const fields: Record<string,Field[]> = {
+  tax:[year,money('gross','Annual gross salary excluding employer NPS (₹)',1500000,true),number('age','Age during the income period',35,120),yes('resident','Resident in India?','yes'),money('deductions','Eligible old-regime deductions excluding HRA and NPS (₹)'),money('basic','Annual eligible basic pay plus qualifying DA (₹)'),money('hra','Annual HRA received (₹)'),...rent,...nps,money('pt','Annual professional tax (₹)')],
+  salary:[year,money('ctc','Annual CTC (₹)',1500000,true),number('basic','Basic pay as % of fixed CTC pool',45,100),number('hra','HRA as % of basic pay',40,100),money('variable','Expected annual bonus (₹)'),select('pf','Provident fund wage basis',[['capped','Capped wage'],['full','Full basic pay'],['none','No PF in offer']]),select('ceiling','Capped PF wage assumption',[['default','Use selected year’s default'],['prior','₹15,000 per month'],['current','₹25,000 per month']]),money('pt','Annual professional tax from payslip (₹)'),select('regime','Tax regime',[['new','New regime'],['old','Old regime']]),money('deductions','Other eligible old-regime deductions (₹)'),...rent,...nps,yes('manual','Use TDS from payslip?'),money('tds','Annual TDS override (₹)')],
+  ctc:[year,money('ctc','Annual package (₹)',1200000,true),money('variable','Expected annual bonus (₹)',100000)],
+  emi:[money('principal','Loan amount (₹)',2500000,true),number('rate','Annual rate (%)',8.5,100,0,.01),number('months','Tenure in months',240,600,1),money('extra','One-time principal prepayment (₹)'),number('extraMonth','Prepayment month',24,600,1)],
+  sip:[money('monthly','Monthly investment (₹)',5000,true),money('lump','One-time investment today (₹)'),number('rate','Expected annual return (%)',12,60,-99,.1),number('months','Investment term in months',120,600,1),number('step','Annual increase in monthly payment (%)',0,50,0,.1),number('inflation','Annual inflation (%)',6,30,0,.1)],
+  hra:[year,money('basic','Eligible salary during rented period (₹)',600000,true),money('hra','HRA received during rented period (₹)',240000),money('rent','Rent paid during rented period (₹)',216000),rent[1]],
+  itr:[select('business','Business or professional income?',[['unknown','Select an answer'],['no','No'],['yes','Yes']]),select('resident','Ordinarily resident in India?',[['unknown','Select an answer'],['yes','Yes'],['no','No']]),select('simple','Within the ITR-1 income limits below, with no exclusions?',[['unknown','Select an answer'],['yes','Yes'],['no','No']])]
+};

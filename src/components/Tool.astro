@@ -1,0 +1,25 @@
+---
+import { fields } from '../lib/fields';
+const { id } = Astro.props;
+---
+<section class="tool" data-tool={id} aria-label="Calculator">
+  <form autocomplete="off" class="parameters">
+    <div class="fields">
+      {fields[id].map(field => <div class="field">
+        <label for={field.name}>{field.label}</label>
+        {field.options ? <select id={field.name} name={field.name}>
+          {field.options.map(([value,label]) => <option value={value} selected={value === field.value}>{label}</option>)}
+        </select> : <input id={field.name} name={field.name} type="number" inputmode="decimal" min={field.min ?? 0} max={field.max} step={field.step ?? 1} value={field.value} />}
+        {field.slider && <input type="range" data-for={field.name} aria-label={field.label + ' slider'} min="0" max={Math.max(Number(field.value) * 4,100000)} value={field.value} step="any" />}
+      </div>)}
+    </div>
+    <div class="actions"><button type="button" data-share>Copy result link</button><button type="reset">Reset</button></div>
+    <p class="share-status" aria-live="polite"></p>
+  </form>
+  <div class="outcome">
+    <div class="summary" role="status" aria-live="polite"><span>Estimate</span><strong>Calculating…</strong></div>
+    <div class="breakdown"></div>
+  </div>
+</section>
+<noscript><p>Enable JavaScript to calculate in your browser.</p></noscript>
+<script src="../lib/browser.ts"></script>

@@ -1,0 +1,22 @@
+{
+  "epf": {
+    "source": "https://www.epfindia.gov.in/site_en/FAQ.php",
+    "asOf": "2025-04-01",
+    "lastVerified": "2026-12-01",
+    "rate": 0.12,
+    "priorCeiling": 15000
+  },
+  "currentCeiling": {
+    "source": "https://www.labour.gov.in/static/uploads/2026/11/da640b1558a315e81e22ce5ac12f463f.pdf#page=25",
+    "asOf": "2026-09-17",
+    "lastVerified": "2026-12-01",
+    "amount": 25000
+  },
+  "gratuity": {
+    "source": "https://www.indiacode.nic.in/handle/123456789/16823",
+    "asOf": "2026-04-01",
+    "lastVerified": "2026-12-01",
+    "days": 15,
+    "workingDays": 26
+  }
+}
