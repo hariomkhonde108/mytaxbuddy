@@ -1,4 +1,4 @@
-# Rupee Ledger
+# MyTaxBuddy
 
 Free India-focused tools for income tax, CTC and in-hand salary, loan EMI, SIP returns, ITR form selection, HRA, PPF, FD and RD, home loan eligibility, GST, listed equity gains, gratuity, NPS and loan prepayment. All calculations run in the browser. A shared link includes the inputs in a URL fragment. The service worker caches public files for offline access.
 

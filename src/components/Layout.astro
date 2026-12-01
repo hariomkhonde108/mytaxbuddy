@@ -10,7 +10,7 @@ const image = new URL('/og/' + og + '.png', Astro.site);
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f7f3e9" />
-  <title>{title} | Rupee Ledger</title>
+  <title>{title} | MyTaxBuddy</title>
   <meta name="description" content={desc} />
   {noIndex && <meta name="robots" content="noindex" />}
   <link rel="canonical" href={canonical} />
@@ -18,7 +18,7 @@ const image = new URL('/og/' + og + '.png', Astro.site);
   <link rel="icon" href="/mark.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_IN" />
-  <meta property="og:site_name" content="Rupee Ledger" />
+  <meta property="og:site_name" content="MyTaxBuddy" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={desc} />
@@ -29,12 +29,12 @@ const image = new URL('/og/' + og + '.png', Astro.site);
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
-  <a class="brand" href="/">Rupee Ledger<span>.</span></a>
+  <a class="brand" href="/"><img src="/mark.svg" width="24" height="24" alt="" />My<span>Tax</span>Buddy</a>
   <nav aria-label="Main"><a href="/#tools">Tools</a><a href="/methodology/">Methodology</a></nav>
   <button type="button" id="theme" aria-pressed="false">Dark mode</button>
 </div></header>
 <main class="wrap" id="main"><slot /></main>
-<footer class="wrap footer"><p>Rupee Ledger · Personal finance tools for India</p><nav aria-label="About the site"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/disclaimer/">Disclaimer</a></nav></footer>
+<footer class="wrap footer"><p>MyTaxBuddy · Personal finance tools for India</p><nav aria-label="About the site"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/disclaimer/">Disclaimer</a></nav></footer>
 <script>
   const theme = document.querySelector<HTMLButtonElement>('#theme')!;
   const system = matchMedia('(prefers-color-scheme: dark)');
