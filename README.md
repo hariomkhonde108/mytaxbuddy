@@ -22,3 +22,5 @@ Vercel's static Astro guidance is at https://vercel.com/docs/frameworks/frontend
 
 Read the applicable Finance Act, Income-tax Act and notified rules before changing a data file. Add a versioned file under `src/data/tax`, publish the dates and official source URLs, and register the file in `src/lib/calc.ts`. Update selection labels and filing guidance separately to distinguish the tax year from the assessment year. Lock each material change with an independently worked case. Record unsettled questions in [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md).
 
+
+Google uses the sitemap as a discovery hint. Use the Search Console Pages report to track indexing and the Performance report to find the actual queries, pages and click-through rates. Add deeper guides only when they answer a distinct question with an original worked example. Follow Google’s [sitemap submission guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) after deploying.

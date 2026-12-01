@@ -41,3 +41,33 @@ test('site loads offline after service worker activation', async ({ page, contex
   await page.goto('/sip-calculator/');
   await expect(page.locator('.summary')).toContainText('Illustrated future value');
 });
+
+test('ITR wizard distinguishes a straightforward return from business income', async ({ page }) => {
+  await page.goto('/which-itr-form-should-i-file/');
+  await page.locator('#business').selectOption('no');
+  await page.locator('#resident').selectOption('yes');
+  await page.locator('#simple').selectOption('yes');
+  await expect(page.locator('.summary')).toContainText('Likely ITR-1');
+  await page.locator('#business').selectOption('yes');
+  await expect(page.locator('.summary')).toContainText('Check ITR-3 or ITR-4');
+});
+test('all tool URLs are discoverable and serve canonical metadata and preview images', async ({ page, request }) => {
+  const sitemap = await request.get('/sitemap.xml');
+  expect(sitemap.ok()).toBeTruthy();
+  const xml = await sitemap.text();
+  const robots = await request.get('/robots.txt');
+  expect(await robots.text()).toContain('/sitemap.xml');
+  for (const route of routes) {
+    await page.goto('/' + route + '/');
+    const canonical = await page.locator('link[rel=canonical]').getAttribute('href');
+    expect(canonical).toMatch(new RegExp('/' + route + '/$'));
+    expect(xml).toContain('<loc>' + canonical + '</loc>');
+    await expect(page.locator('meta[name=description]')).toHaveAttribute('content', /.+/);
+    const structuredData = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '{}');
+    expect(structuredData['@graph'].map((item: Record<string, string>) => item['@type'])).toEqual(['WebApplication','FAQPage']);
+    const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+    const preview = await request.get(new URL(image!).pathname);
+    expect(preview.ok()).toBeTruthy();
+    expect(preview.headers()['content-type']).toContain('image/png');
+  }
+});
