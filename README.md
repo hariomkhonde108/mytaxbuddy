@@ -1,0 +1,24 @@
+# Rupee Ledger
+
+Free India-focused tools for income tax, CTC and in-hand salary, loan EMI, SIP returns, HRA exemption and ITR form selection. All calculations run in the browser. A shared link includes the inputs in a URL fragment. The service worker caches public files for offline access.
+
+## Run and check
+
+Use Node 24 LTS. Run `npm ci`, then `npm run dev`. Run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` for the production checks. Install the browser with `npx playwright install chromium`, then run `npm run test:e2e`. Browser tests exercise the production build.
+
+Astro emits static HTML. Small native TypeScript modules handle the live tools without a UI runtime. CSS uses the system font stack for zero font requests. The offline service worker comes from the production build. Routes expose readable examples, FAQs and related links in static HTML.
+
+## Deploy on Vercel
+
+1. Import this GitHub repository in Vercel.
+2. Select Astro and Node.js 24. Vercel reads the build command and `dist` output directory from `vercel.json`.
+3. Set the production environment variable `SITE_URL` to the preferred public origin, such as `https://example.in`. This sets canonical URLs, social images and the sitemap.
+4. Deploy from `main` and confirm the public home page and `/sitemap.xml` load at that exact origin.
+5. Verify the site in Google Search Console and submit `/sitemap.xml`. Inspect the main calculator URLs to confirm Google can fetch them.
+
+Vercel's static Astro guidance is at https://vercel.com/docs/frameworks/frontend/astro.
+
+## Update the tax rules
+
+Read the applicable Finance Act, Income-tax Act and notified rules before changing a data file. Add a versioned file under `src/data/tax`, publish the dates and official source URLs, and register the file in `src/lib/calc.ts`. Update selection labels and filing guidance separately to distinguish the tax year from the assessment year. Lock each material change with an independently worked case. Record unsettled questions in [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md).
+
