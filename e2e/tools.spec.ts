@@ -26,13 +26,14 @@ for (const route of routes) {
 test('tax hash changes the year and inputs', async ({ page }) => {
   await page.goto('/income-tax-calculator/#year=2025-26&gross=1275000');
   await expect(page.locator('.summary')).toContainText('AY 2026–27');
-  await expect(page.locator('#gross')).toHaveValue('1275000');
+  await expect(page.locator('#gross')).toHaveValue('12,75,000');
   await page.getByText('New regime tax breakdown').click();
   await expect(page.getByText('₹12,00,000', { exact: true }).first()).toBeVisible();
 });
 test('EMI responds to a payment change', async ({ page }) => {
   await page.goto('/emi-calculator/#principal=1200000&rate=0&months=120');
   await expect(page.locator('.summary')).toContainText('₹10,000');
+  await page.getByRole('button', { name: 'Detailed mode' }).click();
   await page.locator('#extra').fill('120000');
   await expect(page.getByText('Amortisation schedule · 108 payments')).toBeVisible();
 });
@@ -49,6 +50,7 @@ test('site loads offline after service worker activation', async ({ page, contex
 
 test('ITR wizard distinguishes a straightforward return from business income', async ({ page }) => {
   await page.goto('/which-itr-form-should-i-file/');
+  await page.getByRole('button', { name: 'Detailed mode' }).click();
   await page.locator('#business').selectOption('no');
   await page.locator('#resident').selectOption('yes');
   await page.locator('#simple').selectOption('yes');

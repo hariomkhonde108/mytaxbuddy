@@ -1,20 +1,34 @@
 ---
 import { fields } from '../lib/fields';
+import { guidedFields, hints } from '../lib/guided';
+import { inr } from '../lib/calc';
 const { id } = Astro.props;
+const steps = guidedFields[id];
 ---
-<section class="tool" data-tool={id} aria-label="Calculator">
-  <form autocomplete="off" class="parameters">
+<section class="tool focused" data-tool={id} aria-label="Calculator">
+  <form autocomplete="off" class="parameters" inert>
+    <div class="modebar"><span data-progress>Question 1 of {steps.length}</span><button type="button" data-mode aria-pressed="false">Detailed mode</button></div>
+    <progress data-steps max={steps.length} value="1" aria-label="Calculator progress"></progress>
     <div class="fields">
-      {fields[id].map(field => <div class="field">
-        <label for={field.name}>{field.label}</label>
-        {field.options ? <select id={field.name} name={field.name}>
-          {field.options.map(([value,label]) => <option value={value} selected={value === field.value}>{label}</option>)}
-        </select> : <input id={field.name} name={field.name} type="number" inputmode="decimal" min={field.min ?? 0} max={field.max} step={field.step ?? 1} value={field.value} />}
-        {field.slider && <input type="range" data-for={field.name} aria-label={field.label + ' slider'} min="0" max={Math.max(Number(field.value) * 4,100000)} value={field.value} step="any" />}
-      </div>)}
+      {fields[id].map(field => {
+        const step = steps.indexOf(field.name);
+        const currency = field.label.includes('(₹)');
+        return <div class="field" data-question={step} hidden={step !== 0}>
+          <label for={field.name}>{field.label.replace(' (₹)','')}</label>
+          {hints[field.name] && <small id={field.name + '-hint'}>{hints[field.name]}</small>}
+          {field.options ? <select id={field.name} name={field.name} aria-describedby={hints[field.name] ? field.name + '-hint' : undefined}>
+            {field.options.map(([value,label]) => <option value={value} selected={value === field.value}>{label}</option>)}
+          </select> : currency ? <div class="money"><span aria-hidden="true">₹</span><input id={field.name} name={field.name} type="text" inputmode="numeric" aria-describedby={hints[field.name] ? field.name + '-hint' : undefined} data-min={field.min ?? 0} data-max={field.max} value={inr.format(Number(field.value)).replace('₹','')} /></div>
+            : <input id={field.name} name={field.name} type="number" inputmode="decimal" min={field.min ?? 0} max={field.max} step={field.step ?? 1} value={field.value} />}
+          {field.slider && <input type="range" data-for={field.name} aria-label={field.label + ' slider'} min="0" max={Math.max(Number(field.value) * 4,100000)} value={field.value} step="any" />}
+        </div>;
+      })}
     </div>
-    <div class="actions"><button type="button" data-share>Copy result link</button><button type="reset">Reset</button></div>
-    <p class="share-status" aria-live="polite"></p>
+    <div class="actions guided-actions"><button type="button" data-back>Back</button><button type="button" class="primary" data-next>Continue</button></div>
+    <details class="result-actions"><summary>Result options</summary>
+      <div class="actions"><button type="button" data-share>Copy result link</button><button type="reset">Reset</button></div>
+      <p class="share-status" aria-live="polite"></p>
+    </details>
   </form>
   <div class="outcome">
     <div class="summary" role="status" aria-live="polite"><span>Estimate</span><strong>Calculating…</strong></div>

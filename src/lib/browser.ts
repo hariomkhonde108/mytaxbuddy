@@ -1,3 +1,4 @@
+import { guidedFields } from './guided';
 import { emi, hraExemption, inr, salary, sip, tax, years, type Year } from './calc';
 import payroll from '../data/payroll.json';
 import { deposits, equity, gratuity, gst, housing, ppf } from './extra';
@@ -13,8 +14,9 @@ const fmt = (n: number) => inr.format(n);
 const abbreviated = (n: number) => Math.abs(n) >= 10000000 ? (n / 10000000).toFixed(2) + ' crore' : Math.abs(n) >= 100000 ? (n / 100000).toFixed(2) + ' lakh' : '';
 function safeValue(control: HTMLInputElement | HTMLSelectElement, value: string) {
   if (control instanceof HTMLSelectElement) return Array.from(control.options).some(o => o.value === value) ? value : control.value;
+  value = value.replaceAll(',', '');
   if (!value.trim() || !Number.isFinite(Number(value))) return '0';
-  return String(Math.min(Number(control.max), Math.max(Number(control.min), Number(value))));
+  return String(Math.min(Number(control.dataset.max ?? control.max), Math.max(Number(control.dataset.min ?? control.min), Number(value))));
 }
 function readHash(resetMissing = false) {
   const params = new URLSearchParams(location.hash.slice(1));
@@ -41,8 +43,10 @@ function show(label: string, key: string | number, detail: string, period = '') 
 function render() {
   for (const slider of sliders) {
     const control = controls.find(c => c.name === slider.dataset.for)!;
-    slider.max = String(Math.max(Number(slider.max), Number(control.value)));
-    slider.value = control.value;
+    const numeric = safeValue(control, control.value);
+    slider.max = String(Math.max(Number(slider.max), Number(numeric)));
+    slider.value = numeric;
+    slider.setAttribute('aria-valuetext', fmt(Number(numeric)));
   }
   const val = (name: string) => {
     const control = controls.find(c => c.name === name);
@@ -64,7 +68,8 @@ function render() {
       line('Rebate', result.rebate), line('Rebate marginal relief', result.rebateRelief), line('Surcharge', result.surcharge),
       line('Surcharge marginal relief', result.relief), line('Health and education cess', result.cess), line('Total tax', result.total)
     ]) + '</details>';
-    show(diff > 0 ? 'New regime saves' : diff < 0 ? 'Old regime saves' : 'Both regimes have the same tax', Math.abs(diff),
+    const winner = diff >= 0 ? 'new' : 'old';
+    show(diff ? fmt(Math.abs(diff)) + ' less than the other regime' : 'Both regimes have the same tax', (winner === 'new' ? 'New' : 'Old') + ' regime: ' + fmt(Math.min(old.total, modern.total)),
       bars([['New regime', modern.total], ['Old regime', old.total]]) + details('New regime', modern) + details('Old regime', old), period);
   } else if (root.dataset.tool === 'salary' || root.dataset.tool === 'ctc') {
     const isCtc = root.dataset.tool === 'ctc';
@@ -131,7 +136,15 @@ function render() {
 form.addEventListener('submit', event => event.preventDefault());
 form.addEventListener('input', event => {
   const target = event.target;
-  if (target instanceof HTMLInputElement && target.dataset.for) controls.find(c => c.name === target.dataset.for)!.value = String(Math.round(Number(target.value)));
+  if (target instanceof HTMLInputElement && target.dataset.for) controls.find(c => c.name === target.dataset.for)!.value = grouped(Math.round(Number(target.value)));
+  if (target instanceof HTMLInputElement && target.dataset.max) {
+    const right = target.value.slice(target.selectionStart ?? target.value.length).replace(/\D/g, '').length;
+    target.value = grouped(Number(target.value.replace(/\D/g, '')) || 0);
+    let caret = target.value.length;
+    for (let remaining = right; remaining > 0 && caret > 0; caret--) if (/\d/.test(target.value[caret - 1])) remaining--;
+    target.setSelectionRange(caret, caret);
+  }
+  if (target instanceof HTMLSelectElement && ['year','regime'].includes(target.name)) localStorage.setItem('mtb:' + target.name, target.value);
   render();
 });
 form.addEventListener('reset', () => {
@@ -151,5 +164,37 @@ root.querySelector('[data-share]')!.addEventListener('click', async () => {
   }
 });
 window.addEventListener('hashchange', () => { readHash(true); render(); });
+const grouped = (amount: number) => new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(amount);
+for (const control of controls) {
+  const preference = ['year','regime'].includes(control.name) && localStorage.getItem('mtb:' + control.name);
+  if (preference) control.value = safeValue(control, preference);
+}
 readHash();
+for (const control of controls) if (control instanceof HTMLInputElement && control.dataset.max) control.value = grouped(Number(safeValue(control, control.value)));
+const steps = guidedFields[root.dataset.tool!];
+const questions = Array.from(form.querySelectorAll<HTMLElement>('[data-question]'));
+const progress = form.querySelector<HTMLProgressElement>('[data-steps]')!;
+const mode = form.querySelector<HTMLButtonElement>('[data-mode]')!;
+const back = form.querySelector<HTMLButtonElement>('[data-back]')!;
+const next = form.querySelector<HTMLButtonElement>('[data-next]')!;
+let step = 0;
+let detailed = localStorage.getItem('mtb:mode') === 'detailed';
+function guide() {
+  form.dataset.detailed = String(detailed);
+  mode.setAttribute('aria-pressed', String(detailed));
+  mode.textContent = detailed ? 'Guided mode' : 'Detailed mode';
+  for (const question of questions) question.hidden = !detailed && Number(question.dataset.question) !== step;
+  progress.value = step + 1;
+  form.querySelector('[data-progress]')!.textContent = detailed ? 'All inputs' : 'Question ' + (step + 1) + ' of ' + steps.length;
+  back.hidden = step === 0;
+  next.textContent = step === steps.length - 1 ? 'See result' : 'Continue';
+}
+mode.addEventListener('click', () => { detailed = !detailed; localStorage.setItem('mtb:mode', detailed ? 'detailed' : 'guided'); guide(); });
+back.addEventListener('click', () => { step--; guide(); form.querySelector<HTMLElement>('.field:not([hidden]) [name]')?.focus(); });
+next.addEventListener('click', () => {
+  if (step === steps.length - 1) { summary.tabIndex = -1; summary.focus(); root.dispatchEvent(new Event('mtb:completed')); return; }
+  step++; guide(); form.querySelector<HTMLElement>('.field:not([hidden]) [name]')?.focus();
+});
+form.inert = false;
+guide();
 render();

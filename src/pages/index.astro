@@ -1,11 +1,13 @@
 ---
 import Layout from '../components/Layout.astro';
+import Tool from '../components/Tool.astro';
 import { pages } from '../lib/pages';
+import { brandDescription } from '../lib/brand';
 ---
-<Layout title="Personal finance calculators for India" desc="Estimate income tax, take-home salary, EMI and SIP returns with free, private calculators for India.">
-  <section class="home-hero">
-    <div><p class="eyebrow">PERSONAL FINANCE · INDIA</p><h1>Know where your<br /> money goes.</h1><p class="lede">Compare tax regimes, read a salary offer, or plan a loan and a monthly investment.</p><a class="primary" href="/income-tax-calculator/">Compare tax regimes <span aria-hidden="true">↗</span></a></div>
-    <aside><p class="eyebrow">START WITH YOUR PAY</p><a href="/ctc-to-in-hand-salary-calculator/">What will reach my bank?</a><a href="/ctc-explainer/">What does my CTC include?</a><a href="/which-itr-form-should-i-file/">Which ITR form applies?</a><p>Free to use. Your inputs stay in your browser.</p></aside>
-  </section>
-  <section id="tools"><h2>All tools</h2><div class="tool-list">{pages.map(page => <a href={'/' + page.slug + '/'}><strong>{page.title}</strong><span>{page.desc}</span><b aria-hidden="true">↗</b></a>)}</div></section>
+<Layout title="Income tax, salary, EMI and SIP calculators for India" desc={brandDescription}>
+  <header class="page-title home-title"><h1>Your money, explained.</h1><p class="lede">Compare old and new income tax on your salary. Get an estimate as you type.</p></header>
+  <Tool id="tax" />
+  <p class="note">Estimates for information. Confirm filing figures on the official portal or with a qualified professional.</p>
+  <section id="tools"><h2>Find another tool</h2><div class="tool-list">{pages.map(page => <a href={'/' + page.slug + '/'}><strong>{page.title}</strong><span>{page.desc}</span><b aria-hidden="true">↗</b></a>)}</div></section>
+  <section><h2>How we work</h2><p>{brandDescription}</p><p><a href="/privacy/">Read about privacy</a> · <a href="/methodology/">Check formulas and official sources</a></p></section>
 </Layout>
