@@ -47,3 +47,5 @@ button:hover{border-color:var(--accent)}.primary:hover{filter:brightness(1.12)}
 }
 @media(min-width:761px){.mobile-result{display:none!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+.input-feedback{color:var(--warm);font-size:.87rem;margin:.4rem 0}.input-feedback:empty{display:none}

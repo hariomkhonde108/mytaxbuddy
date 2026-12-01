@@ -27,6 +27,10 @@ Google uses the sitemap as a discovery hint. Use the Search Console Pages report
 
 ## Local features and search launch
 
-Guided mode gives a live estimate and detailed mode exposes every input. My Plan stores scenarios locally, supports JSON import and export, and clears local preferences on request. The filing checklist stays in the browser. Tax calendar reminders download as iCalendar files. Result cards omit numbers by default. There are no analytics requests.
+Guided mode gives a live estimate and detailed mode exposes every input. My Plan stores scenarios locally, supports JSON import and export, and clears local preferences on request. The filing checklist stays in the browser. Tax calendar reminders download as iCalendar files. Result cards omit numbers by default. Production Vercel deployments use Speed Insights for performance measurements. The integration removes URL queries and fragments from performance events and does not read calculator fields. Enable Speed Insights in the Vercel project dashboard and then visit the production site.
 
 To submit with IndexNow, set the same `SITE_URL` and `INDEXNOW_KEY` in Vercel and your terminal. Deploy, run `npm run build`, then run `npm run indexnow`. The command checks the deployed key and submits the public sitemap URLs only. See [launch playbook](docs/LAUNCH_PLAYBOOK.md) and [AI visibility checklist](docs/AI_VISIBILITY_CHECKLIST.md).
+
+## Release review
+
+Before and after screenshots are in [docs/screenshots](docs/screenshots). The resources check is advisory because some official portals block automation or intermittently time out.

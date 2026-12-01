@@ -37,11 +37,28 @@ const bars = (values: [string,number][]) => {
 const mobileResult = document.querySelector<HTMLAnchorElement>('.mobile-result')!;
 new IntersectionObserver(([entry]) => { mobileResult.hidden = entry.isIntersecting || entry.boundingClientRect.top > 0; }).observe(summary);
 let showingExample = !location.hash;
-function show(label: string, key: string | number, detail: string, period = '') {
+let priorAmount: number | undefined;
+let animation = 0;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function show(label: string, key: string | number, detail: string, period = '', explanation = '') {
+  cancelAnimationFrame(animation);
   const shorthand = typeof key === 'number' ? abbreviated(key) : '';
   if (showingExample) label = 'Example · ' + label;
   summary.innerHTML = '<span>' + label + '</span><strong>' + (typeof key === 'number' ? fmt(key) : key) + '</strong>' +
-    [shorthand, period].filter(Boolean).map(value => '<small>' + value + '</small>').join('');
+    [explanation, shorthand, period].filter(Boolean).map(value => '<small>' + value + '</small>').join('');
+  const amount = summary.querySelector('strong')!;
+  if (typeof key === 'number' && priorAmount !== undefined && key !== priorAmount && !reducedMotion.matches) {
+    const from = priorAmount;
+    const start = performance.now();
+    const count = (now: number) => {
+      const progress = Math.min(1,(now-start)/160);
+      amount.textContent = fmt(from + (key - from) * (1 - (1-progress) ** 3));
+      if (progress < 1) animation = requestAnimationFrame(count);
+    };
+    amount.setAttribute('aria-label',fmt(key));
+    animation = requestAnimationFrame(count);
+  }
+  priorAmount = typeof key === 'number' ? key : undefined;
   breakdown.innerHTML = detail;
   mobileResult.querySelector('strong')!.textContent = typeof key === 'number' ? fmt(key) : key;
 }
@@ -77,8 +94,8 @@ function render() {
       line('Surcharge marginal relief', result.relief), line('Health and education cess', result.cess), line('Total tax', result.total)
     ]) + '</details>';
     const winner = diff >= 0 ? 'new' : 'old';
-    show(diff ? fmt(Math.abs(diff)) + ' less than the other regime' : 'Both regimes have the same tax', (winner === 'new' ? 'New' : 'Old') + ' regime: ' + fmt(Math.min(old.total, modern.total)),
-      bars([['New regime', modern.total], ['Old regime', old.total]]) + details('New regime', modern) + details('Old regime', old), period);
+    show(diff ? fmt(Math.abs(diff)) + ' less than the other regime' : 'Both regimes have the same tax', Math.min(old.total, modern.total),
+      bars([['New regime', modern.total], ['Old regime', old.total]]) + details('New regime', modern) + details('Old regime', old), period, 'Estimated ' + winner + '-regime tax.');
   } else if (root.dataset.tool === 'salary' || root.dataset.tool === 'ctc') {
     const isCtc = root.dataset.tool === 'ctc';
     const s = salary({ year, ctc: n('ctc'), basicPercent: isCtc ? 45 : n('basic'), hraPercent: isCtc ? 40 : n('hra'), variable: n('variable'),
@@ -145,6 +162,12 @@ form.addEventListener('submit', event => event.preventDefault());
 form.addEventListener('input', event => {
   showingExample = false;
   const target = event.target;
+  if (target instanceof HTMLInputElement && target.name && !target.dataset.for) {
+    const entered = Number(target.value.replaceAll(',', ''));
+    const bounded = Number(safeValue(target,target.value));
+    const notice = form.querySelector<HTMLElement>('[data-input-feedback]')!;
+    notice.textContent = Number.isFinite(entered) && entered !== bounded ? 'The estimate uses ' + bounded.toLocaleString('en-IN') + ' within the supported range.' : '';
+  }
   if (target instanceof HTMLInputElement && target.dataset.for) controls.find(c => c.name === target.dataset.for)!.value = grouped(Math.round(Number(target.value)));
   if (target instanceof HTMLInputElement && target.dataset.max) {
     const right = target.value.slice(target.selectionStart ?? target.value.length).replace(/\D/g, '').length;

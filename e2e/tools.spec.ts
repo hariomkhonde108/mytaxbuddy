@@ -12,7 +12,7 @@ for (const route of routes) {
     await page.goto('/' + route + '/');
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('.summary strong')).not.toHaveText('Calculating…');
-    for (const width of [375, 1280]) {
+    for (const width of [375, 768, 1280]) {
       await page.setViewportSize({ width, height: 850 });
       for (const theme of ['light','dark']) {
         if (await page.locator('html').getAttribute('data-theme') !== theme) await page.getByRole('button', { name: 'Dark mode' }).click();
@@ -123,4 +123,43 @@ test('command palette and answer pages expose canonical guidance', async ({ page
   expect(await answer.text()).toContain('₹9,25,000');
   const llms = await request.get('/llms-full.txt');
   expect(await llms.text()).toContain('MyTaxBuddy');
+});
+
+test('HTML contains a real example without JavaScript on every tool', async ({ browser }) => {
+  const context = await browser.newContext({javaScriptEnabled:false});
+  const page = await context.newPage();
+  try {
+    for (const route of ['',...routes]) {
+      await page.goto('/' + (route ? route + '/' : ''));
+      await expect(page.locator('.summary')).toContainText('Example');
+      await expect(page.locator('.summary strong')).toHaveText(/₹|ITR-1/);
+    }
+    await page.goto('/');
+    await expect(page.getByRole('heading',{name:'Income tax at common salaries'})).toBeVisible();
+  } finally { await context.close(); }
+});
+test('resources filters and community questions guard exact inputs', async ({ page }) => {
+  await page.goto('/resources/');
+  await page.getByRole('button',{name:'Communities',exact:true}).click();
+  await expect(page.getByRole('link',{name:/r\/IndiaInvestments/})).toBeVisible();
+  await expect(page.locator('#official')).toBeHidden();
+  await page.goto('/income-tax-calculator/#gross=1234567');
+  await page.getByRole('button',{name:'Copy a ready-to-post question'}).click();
+  await expect(page.locator('#question-preview')).toHaveValue(/₹10,00,000–₹12,50,000/);
+  await page.getByRole('checkbox',{name:'Include exact amounts'}).check();
+  await page.getByRole('button',{name:'Copy a ready-to-post question'}).click();
+  await expect(page.locator('#question-preview')).toHaveValue(/₹12,34,567/);
+});
+
+
+test('key pages pass axe in light and dark themes', async ({ page }) => {
+  const {default:AxeBuilder}=await import('@axe-core/playwright');
+  for (const route of ['','income-tax-calculator','ctc-to-in-hand-salary-calculator','which-itr-form-should-i-file','resources','learn','my-plan','tax-calendar','methodology']) {
+    await page.goto('/' + (route ? route + '/' : ''));
+    for (const theme of ['light','dark']) {
+      if (await page.locator('html').getAttribute('data-theme') !== theme) await page.getByRole('button',{name:'Dark mode'}).click();
+      const result = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+      expect(result.violations.map(item=>({id:item.id,nodes:item.nodes.map(node=>node.target)})),route + ' ' + theme).toEqual([]);
+    }
+  }
 });

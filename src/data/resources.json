@@ -646,5 +646,88 @@
     "whyListed": "Listed by Zerodha. A recent co-published podcast appeared on the official channel. Use interviews to explore ideas and verify specific claims independently.",
     "group": "YouTube",
     "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "Zero1 by Zerodha",
+    "url": "https://www.youtube.com/@Zero1byZerodha",
+    "category": "YouTube",
+    "group": "YouTube",
+    "language": [
+      "English",
+      "Hindi"
+    ],
+    "tags": [
+      "Investing",
+      "Beginners"
+    ],
+    "description": "Story-led videos about money decisions, saving, debt and fraud.",
+    "whyListed": "Recent uploads checked on the channel. Treat its rules of thumb as illustrations and check assumptions before acting.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "Zero1 Hindi by Zerodha",
+    "url": "https://www.youtube.com/@Zero1Hindi",
+    "category": "YouTube",
+    "group": "YouTube",
+    "language": [
+      "Hindi"
+    ],
+    "tags": [
+      "Investing",
+      "Beginners"
+    ],
+    "description": "Story-led Hindi videos about household money, housing and scams.",
+    "whyListed": "Recent uploads checked on the channel. Useful for context before reading the official rules.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "CA Rachana Phadke Ranade",
+    "url": "https://www.youtube.com/@CARachanaRanade",
+    "category": "YouTube",
+    "group": "YouTube",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing",
+      "Beginners"
+    ],
+    "description": "A chartered accountant who explains basic investing concepts and financial statements.",
+    "whyListed": "November 2026 activity verified on the official channel. Start with beginner lessons. The creator also sells courses and memberships.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "Money Mindful with Hansi Mehrotra",
+    "url": "https://zerodha.com/z-connect/updates/introducing-the-money-mindful-series",
+    "category": "YouTube",
+    "group": "YouTube",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Investing",
+      "Beginners"
+    ],
+    "description": "A free mutual-fund series from Zerodha and Hansi Mehrotra, aimed at the NISM distributor syllabus.",
+    "whyListed": "Linked as an established course series. Use the official NISM syllabus to check current exam requirements.",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "name": "Zerodha’s video channel directory",
+    "url": "https://zerodha.com/videos/",
+    "category": "YouTube",
+    "group": "YouTube",
+    "language": [
+      "English",
+      "Hindi",
+      "Kannada"
+    ],
+    "tags": [
+      "Investing",
+      "Beginners"
+    ],
+    "description": "Official links to Varsity in Hindi and Kannada, its mutual fund channel, and Markets by Zerodha.",
+    "whyListed": "Use the publisher directory to find the right language and verify a handle. A market update is background reading for investors.",
+    "lastChecked": "2026-12-01"
   }
 ]

@@ -4,3 +4,7 @@
 - Tax is scoped to ordinary salaried income. Confirm special-rate income, taxable perquisites from retirement contributions, and any entity-specific rules separately.
 
 - The department’s general salaried overview still listed one property when checked. The notified AY 2026–27 rules and the current filing manual both allow up to two. The wizard follows the notification.
+
+- Redesign release. Direct HTTPS checks timed out on the EPFO member portal and Ministry of Finance homepage. The National Savings Institute was identifiable from its official pages but its direct check failed TLS verification. The hub identifies these limits and points to working official alternatives.
+- IndiaTax had recent discussion, but current moderation could not be established confidently. Additional creator channels require evidence of recent activity and educational fit before being listed.
+- The optional Hindi interface remains pending native-language proofreading. Hindi learning resources are available in the hub.
