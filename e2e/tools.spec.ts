@@ -80,7 +80,7 @@ test('all tool URLs are discoverable and serve canonical metadata and preview im
 });
 
 test('homepage starts in guided mode and what-if deductions update the estimate', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#gross=1500000');
   await expect(page.locator('#gross')).toBeVisible();
   await expect(page.locator('#age')).toBeHidden();
   await page.getByRole('button', {name:'Continue'}).click();

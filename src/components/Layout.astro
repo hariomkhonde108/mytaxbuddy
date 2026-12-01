@@ -1,11 +1,14 @@
 ---
 import '../styles/site.css';
+import '../styles/redesign.css';
+import SpeedInsights from '@vercel/speed-insights/astro';
 import Search from './Search.astro';
 import { brandDescription } from '../lib/brand';
 const { title, desc, schema, og = 'index', noIndex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const origin = new URL('/',Astro.site).href;
 const image = new URL('/og/' + og + '.png', Astro.site);
+const performanceMetrics = import.meta.env.PROD && process.env.VERCEL_ENV === 'production';
 const entity = {'@context':'https://schema.org','@graph':[
   {'@type':'Organization','@id':origin+'#organization',name:'MyTaxBuddy',url:origin,logo:new URL('/icon-512.png',origin).href,description:brandDescription},
   {'@type':'WebSite','@id':origin+'#website',name:'MyTaxBuddy',url:origin,description:brandDescription,publisher:{'@id':origin+'#organization'}},
@@ -43,12 +46,12 @@ const entity = {'@context':'https://schema.org','@graph':[
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
   <a class="brand" href="/"><img src="/mark.svg" width="24" height="24" alt="" />My<span>Tax</span>Buddy</a>
-  <nav aria-label="Main"><a href="/#tools">Tools</a><a href="/my-plan/">My Plan</a></nav>
+  <nav aria-label="Main"><a href="/#tools">Tools</a><a href="/learn/">Learn</a><a href="/resources/">Resources</a><a href="/my-plan/">My Plan</a></nav>
   <Search />
   <button type="button" id="theme" aria-pressed="false">Dark mode</button>
 </div></header>
 <main class="wrap" id="main"><slot /></main>
-<footer class="wrap footer"><p>MyTaxBuddy · Personal finance tools for India</p><nav aria-label="About the site"><a href="/about/">About</a><a href="/tax-calendar/">Tax calendar</a><a href="/learn/">Learn</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/disclaimer/">Disclaimer</a></nav></footer>
+<footer class="wrap footer"><p>MyTaxBuddy · Personal finance tools for India</p><nav aria-label="About the site"><a href="/about/">About</a><a href="/resources/">Resources</a><a href="/methodology/">Methodology</a><a href="/tax-calendar/">Tax calendar</a><a href="/learn/">Learn</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/disclaimer/">Disclaimer</a></nav><p class="site-footer-note">Tax references checked 1 December 2026. Estimates are for information. Confirm filing figures with official sources or a qualified professional.</p></footer>
 <script>
   const theme = document.querySelector<HTMLButtonElement>('#theme')!;
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -67,5 +70,16 @@ const entity = {'@context':'https://schema.org','@graph':[
     window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => undefined); });
   }
 </script>
+{performanceMetrics && <>
+<script is:inline>
+  window.speedInsightsBeforeSend = (event) => {
+    try {
+      const url = new URL(event.url, location.origin);
+      return { ...event, url: url.origin + url.pathname, route: location.pathname };
+    } catch { return null; }
+  };
+</script>
+<SpeedInsights softNavs={false} />
+</>}
 </body>
 </html>

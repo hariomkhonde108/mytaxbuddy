@@ -1,14 +1,17 @@
 ---
+import { example } from '../lib/examples';
+import ToolIcon from './ToolIcon.astro';
 import { nextLinks } from '../lib/next';
 import { fields } from '../lib/fields';
 import { guidedFields, hints } from '../lib/guided';
 import { inr } from '../lib/calc';
 const { id } = Astro.props;
 const steps = guidedFields[id];
+const sample = example(id);
 ---
 <section class="tool focused" data-tool={id} aria-label="Calculator">
   <form autocomplete="off" class="parameters" inert>
-    <div class="modebar"><span data-progress>Question 1 of {steps.length}</span><button type="button" data-mode aria-pressed="false">Detailed mode</button></div>
+    <div class="modebar"><span class="tool-glyph"><ToolIcon id={id} size={23} /></span><span data-progress>Question 1 of {steps.length}</span><button type="button" data-mode aria-pressed="false">Detailed mode</button></div>
     <progress data-steps max={steps.length} value="1" aria-label="Calculator progress"></progress>
     <p data-refinement-intro hidden>Try eligible deductions and see both tax bills update. Enter only amounts you qualify to claim.</p>
     <div class="fields">
@@ -34,11 +37,12 @@ const steps = guidedFields[id];
     </details>
   </form>
   <div class="outcome">
-    <div class="summary" role="status" aria-live="polite"><span>Estimate</span><strong>Calculating…</strong></div>
-    <div class="breakdown"></div>
+    <div class="summary" id="tool-result" role="status" aria-live="polite"><span>{sample.label}</span><strong>{sample.result}</strong><small>{sample.detail}</small><small>{sample.period}</small></div>
+    <div class="breakdown">{sample.comparisons.length > 0 && <div class="bars">{sample.comparisons.map(([label,value]) => <div><span>{label}</span><b>{inr.format(value)}</b><div class="track" aria-hidden="true"><i style={'width:' + (value / Math.max(1,...sample.comparisons.map(([,n]) => n)) * 100) + '%'}></i></div></div>)}</div>}</div><p class="tool-trust">Figures checked {sample.date} · <a href="/methodology/">How we calculate</a><br />Your numbers stay on your device.</p>
   </div>
 </section>
+<a class="mobile-result" href="#tool-result" hidden><span>View estimate ↑</span><strong>{sample.result}</strong></a>
 <section class="result-next"><h2>What next?</h2>{id === "tax" && <button type="button" data-what-if>Reduce your tax · Try a what-if</button>}<ul>{nextLinks(id).map(([path,label]) => <li><a data-plan={path === "my-plan" ? "" : undefined} href={'/' + path + '/'}>{label}</a></li>)}</ul><div data-install hidden><p>Install MyTaxBuddy for quick offline access.</p><button type="button" data-install-accept>Install</button> <button type="button" data-install-dismiss>Dismiss</button></div></section>
-<noscript><p>Enable JavaScript to calculate in your browser.</p></noscript>
+<noscript><p>These are example figures. Enable JavaScript to change the inputs.</p></noscript>
 <script src="../lib/browser.ts"></script>
 <script src="../lib/retention.ts"></script>

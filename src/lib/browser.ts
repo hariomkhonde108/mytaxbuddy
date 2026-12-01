@@ -34,11 +34,16 @@ const bars = (values: [string,number][]) => {
   const max = Math.max(1, ...values.map(([,value]) => Math.abs(value)));
   return '<div class="bars">' + values.map(([label,value]) => '<div><span>' + label + '</span><b>' + fmt(value) + '</b><div class="track" aria-hidden="true"><i style="width:' + Math.abs(value) / max * 100 + '%"></i></div></div>').join('') + '</div>';
 };
+const mobileResult = document.querySelector<HTMLAnchorElement>('.mobile-result')!;
+new IntersectionObserver(([entry]) => { mobileResult.hidden = entry.isIntersecting || entry.boundingClientRect.top > 0; }).observe(summary);
+let showingExample = !location.hash;
 function show(label: string, key: string | number, detail: string, period = '') {
   const shorthand = typeof key === 'number' ? abbreviated(key) : '';
+  if (showingExample) label = 'Example · ' + label;
   summary.innerHTML = '<span>' + label + '</span><strong>' + (typeof key === 'number' ? fmt(key) : key) + '</strong>' +
     [shorthand, period].filter(Boolean).map(value => '<small>' + value + '</small>').join('');
   breakdown.innerHTML = detail;
+  mobileResult.querySelector('strong')!.textContent = typeof key === 'number' ? fmt(key) : key;
 }
 function render() {
   for (const slider of sliders) {
@@ -136,6 +141,7 @@ function render() {
 }
 form.addEventListener('submit', event => event.preventDefault());
 form.addEventListener('input', event => {
+  showingExample = false;
   const target = event.target;
   if (target instanceof HTMLInputElement && target.dataset.for) controls.find(c => c.name === target.dataset.for)!.value = grouped(Math.round(Number(target.value)));
   if (target instanceof HTMLInputElement && target.dataset.max) {
@@ -149,6 +155,7 @@ form.addEventListener('input', event => {
   render();
 });
 form.addEventListener('reset', () => {
+  showingExample = true;
   history.replaceState(null, '', location.pathname);
   status.textContent = '';
   requestAnimationFrame(render);
@@ -164,7 +171,7 @@ root.querySelector('[data-share]')!.addEventListener('click', async () => {
     status.textContent = 'Copy the link from your address bar. It includes the inputs you entered.';
   }
 });
-window.addEventListener('hashchange', () => { readHash(true); render(); });
+window.addEventListener('hashchange', () => { showingExample = !location.hash; readHash(true); render(); });
 const grouped = (amount: number) => new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(amount);
 for (const control of controls) {
   const preference = ['year','regime'].includes(control.name) && localStorage.getItem('mtb:' + control.name);
