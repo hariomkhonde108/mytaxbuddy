@@ -34,3 +34,17 @@ To submit with IndexNow, set the same `SITE_URL` and `INDEXNOW_KEY` in Vercel an
 ## Release review
 
 Before and after screenshots are in [docs/screenshots](docs/screenshots). The resources check is advisory because some official portals block automation or intermittently time out.
+
+Local Lighthouse mobile, 1 December 2026. Single synthetic runs using the production build. This is lab data. The Vercel Speed Insights dashboard reports field data from eligible visits.
+
+| Page | Performance | Accessibility | Best Practices | SEO | LCP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Home | 100 | 100 | 100 | 100 | 0.8 s |
+| Income tax | 100 | 100 | 100 | 100 | 0.9 s |
+| Resources | 100 | 100 | 100 | 100 | 0.8 s |
+| Salary | 100 | 100 | 100 | 100 | 0.9 s |
+| EMI | 97 | 100 | 100 | 100 | 0.8 s |
+| SIP | 93 | 100 | 100 | 100 | 0.8 s |
+| ITR | 96 | 100 | 100 | 100 | 0.9 s |
+
+SIP fell two points below the mobile Performance target in the final full sweep. The earlier measurement was 96. The scored run stayed below the 2.5-second LCP target. Axe reported zero WCAG 2.0/2.1 A and AA violations across nine representative routes in light and dark. The browser suite also verified static examples with JavaScript disabled and checked all tools at 375px, 768px and 1280px.
